@@ -3,19 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TimeTech Azerbaijan — Texnologiya Həlləri</title>
-  <meta name="description" content="TimeTech Azerbaijan — veb saytlar, proqram təminatı, IT dəstək və rəqəmsal həllər.">
+  <title>TimeTech Azerbaijan — Robototexnika</title>
+  <meta name="description" content="TimeTech Azerbaijan — sifarişlə robot hazırlanması, beynəlxalq layihələrə dəstək, robot yarışlarına hazırlıq, robot kitləri və komponentlər.">
+  <link rel="icon" href="img/icon.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="nav">
     <div class="container nav-inner">
-      <a href="#" class="logo">Time<span>Tech</span> AZ</a>
+      <a href="#" class="logo"><img src="img/logo.png" alt="TimeTech"></a>
       <button class="menu-btn" aria-label="Menyu" aria-expanded="false">☰</button>
       <nav class="links">
         <a href="#haqqimizda">Haqqımızda</a>
         <a href="#xidmetler">Xidmətlər</a>
-        <a href="#niye-biz">Niyə biz</a>
+        <a href="#yarislar">Yarışlar</a>
+        <a href="#magaza">Mağaza</a>
         <a href="#elaqe" class="btn btn-small">Əlaqə</a>
       </nav>
     </div>
@@ -23,14 +25,17 @@
 
   <main>
     <section class="hero">
-      <div class="container">
-        <p class="eyebrow">Azərbaycan · Texnologiya</p>
-        <h1>Biznesinizi <span>gələcəyə</span> hazırlayırıq</h1>
-        <p class="lead">TimeTech Azerbaijan veb saytlar, mobil tətbiqlər, IT dəstək və rəqəmsal marketinq üzrə müasir həllər təqdim edir.</p>
-        <div class="hero-actions">
-          <a href="#elaqe" class="btn">Layihəyə başla</a>
-          <a href="#xidmetler" class="btn btn-ghost">Xidmətlərə bax</a>
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Robototexnika · Azərbaycan</p>
+          <h1>Gələcəyin <span>robotlarını</span> bu gün qururuq</h1>
+          <p class="lead">Sifarişlə robot hazırlayırıq, beynəlxalq layihələrə dəstək veririk və komandaları qlobal robot yarışlarına hazırlayırıq. Robot kitləri, idarəetmə lövhələri, sensorlar və mühərriklər — hamısı bizdə.</p>
+          <div class="hero-actions">
+            <a href="#elaqe" class="btn">Sifariş ver</a>
+            <a href="#magaza" class="btn btn-ghost">Məhsullara bax</a>
+          </div>
         </div>
+        <div class="hero-art"><img src="img/icon.png" alt="" aria-hidden="true"></div>
       </div>
     </section>
 
@@ -38,15 +43,15 @@
       <div class="container two-col">
         <div>
           <h2>Haqqımızda</h2>
-          <p>TimeTech Azerbaijan — müştərilərinə etibarlı və sürətli texnoloji həllər təqdim edən komandadır. Məqsədimiz Azərbaycanda kiçik və orta bizneslərin rəqəmsal transformasiyasına dəstək olmaqdır.</p>
-          <p>Hər layihəyə fərdi yanaşırıq: ehtiyacınızı dinləyir, planlayır, hazırlayır və nəticədən sonra da yanınızda oluruq.</p>
+          <p>TimeTech Azerbaijan — robototexnika sahəsində ixtisaslaşmış komandadır. Fərdi sifarişlə robotlar hazırlayır, beynəlxalq layihələrdə iştirak edən komandalara texniki dəstək veririk.</p>
+          <p>Məqsədimiz Azərbaycanda robototexnikanı inkişaf etdirmək, gənc mühəndisləri qlobal yarışlara hazırlamaq və lazım olan hər bir komponenti əlçatan etməkdir.</p>
         </div>
-        <div class="stats">
-          <div class="stat"><strong data-count="50">0</strong><span>Layihə</span></div>
-          <div class="stat"><strong data-count="30">0</strong><span>Müştəri</span></div>
-          <div class="stat"><strong data-count="24">0</strong><span>Saat dəstək</span></div>
-          <div class="stat"><strong data-count="100">0</strong><span>% Məmnuniyyət</span></div>
-        </div>
+        <ul class="highlights">
+          <li><span>🤖</span><div><strong>Sifarişlə robot</strong><small>İdeyadan hazır robota qədər</small></div></li>
+          <li><span>🌍</span><div><strong>Beynəlxalq layihələr</strong><small>Texniki dəstək və məsləhət</small></div></li>
+          <li><span>🏆</span><div><strong>Qlobal yarışlar</strong><small>Hazırlıq və iştirak</small></div></li>
+          <li><span>🔧</span><div><strong>Kitlər və hissələr</strong><small>Lövhə, sensor, mühərrik</small></div></li>
+        </ul>
       </div>
     </section>
 
@@ -54,33 +59,47 @@
       <div class="container">
         <h2 class="center">Xidmətlərimiz</h2>
         <div class="cards">
-          <article class="card"><div class="icon">🌐</div><h3>Veb sayt hazırlanması</h3><p>Korporativ saytlar, onlayn mağazalar və landing səhifələr — sürətli və mobilə uyğun.</p></article>
-          <article class="card"><div class="icon">📱</div><h3>Mobil tətbiqlər</h3><p>iOS və Android üçün istifadəsi rahat tətbiqlər.</p></article>
-          <article class="card"><div class="icon">🛠️</div><h3>IT dəstək</h3><p>Kompüter, şəbəkə və server xidməti, texniki dəstək və quraşdırma.</p></article>
-          <article class="card"><div class="icon">📈</div><h3>Rəqəmsal marketinq</h3><p>SEO, sosial media idarəçiliyi və reklam kampaniyaları.</p></article>
-          <article class="card"><div class="icon">🔒</div><h3>Kibertəhlükəsizlik</h3><p>Məlumatlarınızın qorunması üçün audit və tövsiyələr.</p></article>
-          <article class="card"><div class="icon">☁️</div><h3>Bulud həlləri</h3><p>Hostinq, ehtiyat nüsxə və bulud infrastrukturunun qurulması.</p></article>
+          <article class="card"><div class="icon">⚙️</div><h3>Sifarişlə robot hazırlanması</h3><p>Ehtiyacınıza uyğun robotun dizaynı, yığılması və proqramlaşdırılması — təhsil, yarış və ya sənaye üçün.</p></article>
+          <article class="card"><div class="icon">🌐</div><h3>Beynəlxalq layihələrə dəstək</h3><p>Beynəlxalq layihələrdə iştirak edən komandalara mühəndislik, komponent və məsləhət dəstəyi.</p></article>
+          <article class="card"><div class="icon">🏁</div><h3>Yarışlara hazırlıq</h3><p>Komandaların robotlarının qurulması, sınaqdan keçirilməsi və yarış strategiyasının hazırlanması.</p></article>
+          <article class="card"><div class="icon">💻</div><h3>Proqramlaşdırma</h3><p>Mikrokontrollerlərin proqramlaşdırılması, sensorların kalibrlənməsi və idarəetmə alqoritmləri.</p></article>
         </div>
       </div>
     </section>
 
-    <section id="niye-biz" class="section">
+    <section id="yarislar" class="section">
       <div class="container">
-        <h2 class="center">Niyə TimeTech?</h2>
-        <ol class="steps">
-          <li><h3>Vaxtında təhvil</h3><p>Adımız kimi — vaxta hörmət edirik.</p></li>
-          <li><h3>Şəffaf qiymət</h3><p>Gizli ödəniş yoxdur, hər şey əvvəlcədən razılaşdırılır.</p></li>
-          <li><h3>Yerli komanda</h3><p>Azərbaycan dilində ünsiyyət və bazarı yaxşı tanıyan mütəxəssislər.</p></li>
-          <li><h3>Davamlı dəstək</h3><p>Layihə bitdikdən sonra da yanınızdayıq.</p></li>
-        </ol>
+        <h2 class="center">Qlobal yarışlara qoşuluruq</h2>
+        <p class="center sub">Aşağıdakı kateqoriyalarda robotlar hazırlayır və komandalarla birlikdə yarışlarda iştirak edirik.</p>
+        <div class="tags">
+          <div class="tag"><strong>Mini Sumo</strong><small>Rinqdə rəqibi itələyən güclü, kompakt robotlar</small></div>
+          <div class="tag"><strong>Line Follower</strong><small>Xətti maksimum sürətlə izləyən robotlar</small></div>
+          <div class="tag"><strong>RoboSoccer</strong><small>Futbol oynayan robot komandaları</small></div>
+          <div class="tag"><strong>Sabahın Alimləri</strong><small>Gənc ixtiraçılar üçün layihə yarışması</small></div>
+          <div class="tag"><strong>Digər qlobal yarışlar</strong><small>Beynəlxalq robot olimpiadaları və çempionatlar</small></div>
+        </div>
       </div>
     </section>
 
-    <section id="elaqe" class="section alt">
+    <section id="magaza" class="section alt">
+      <div class="container">
+        <h2 class="center">Robot kitləri və komponentlər</h2>
+        <p class="center sub">Robotunuzu özünüz qurmaq istəyirsiniz? Lazım olan hər şey bizdə var.</p>
+        <div class="cards">
+          <article class="card shop"><div class="icon">📦</div><h3>Robot kitləri</h3><p>Mini Sumo, Line Follower və digər robotlar üçün tam dəstlər — yığılmağa hazır.</p></article>
+          <article class="card shop"><div class="icon">🧠</div><h3>İdarəetmə lövhələri</h3><p>Robotun "beyni" üçün mikrokontroller və idarəetmə lövhələri.</p></article>
+          <article class="card shop"><div class="icon">📡</div><h3>Sensorlar</h3><p>Xətt, məsafə, işıq, toqquşma və digər sensorlar.</p></article>
+          <article class="card shop"><div class="icon">🔩</div><h3>Mühərriklər</h3><p>DC, servo və reduktorlu mühərriklər, sürücülər və təkərlər.</p></article>
+        </div>
+        <div class="center-btn"><a href="#elaqe" class="btn">Qiymət soruş</a></div>
+      </div>
+    </section>
+
+    <section id="elaqe" class="section">
       <div class="container two-col">
         <div>
           <h2>Əlaqə</h2>
-          <p>Layihənizi bizimlə bölüşün — ən qısa zamanda geri dönəcəyik.</p>
+          <p>Robot sifarişi, yarışa hazırlıq və ya komponent almaq üçün bizə yazın — ən qısa zamanda geri dönəcəyik.</p>
           <ul class="contact">
             <li>📍 Bakı, Azərbaycan</li>
             <li>📞 <a href="tel:+994000000000">+994 00 000 00 00</a></li>
@@ -90,6 +109,15 @@
         <form class="form" id="contact-form">
           <label>Ad, soyad<input name="name" required></label>
           <label>E-poçt<input type="email" name="email" required></label>
+          <label>Mövzu
+            <select name="topic">
+              <option>Robot sifarişi</option>
+              <option>Yarışa hazırlıq</option>
+              <option>Kit / komponent almaq</option>
+              <option>Beynəlxalq layihə</option>
+              <option>Digər</option>
+            </select>
+          </label>
           <label>Mesaj<textarea name="message" rows="4" required></textarea></label>
           <button class="btn" type="submit">Göndər</button>
           <p class="form-note" aria-live="polite"></p>
@@ -99,7 +127,10 @@
   </main>
 
   <footer class="footer">
-    <div class="container">© <span id="year"></span> TimeTech Azerbaijan. Bütün hüquqlar qorunur.</div>
+    <div class="container">
+      <img src="img/logo.png" alt="TimeTech" class="footer-logo">
+      <p>© <span id="year"></span> TimeTech Azerbaijan. Bütün hüquqlar qorunur.</p>
+    </div>
   </footer>
 
   <script src="script.js"></script>
