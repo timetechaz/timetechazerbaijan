@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TimeTech Azerbaijan — Robototexnika</title>
+  <title>TimeTech Azerbaijan — Zamanı Texnologiyaya çevirən brend</title>
   <meta name="description" content="TimeTech Azerbaijan — sifarişlə robot hazırlanması, beynəlxalq layihələrə dəstək, robot yarışlarına hazırlıq, robot kitləri və komponentlər.">
   <link rel="icon" href="img/icon.png">
   <link rel="stylesheet" href="style.css">
@@ -11,14 +11,20 @@
 <body>
   <header class="nav">
     <div class="container nav-inner">
-      <a href="#" class="logo"><img src="img/logo.png" alt="TimeTech"></a>
+      <div class="nav-left">
+        <a href="#" class="logo"><img src="img/logo.png" alt="TimeTech"></a>
+        <div class="lang" role="group" aria-label="Dil / Language">
+          <button type="button" data-lang="az" aria-pressed="true">AZ</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
       <button class="menu-btn" aria-label="Menyu" aria-expanded="false">☰</button>
       <nav class="links">
-        <a href="#haqqimizda">Haqqımızda</a>
-        <a href="#xidmetler">Xidmətlər</a>
-        <a href="#yarislar">Yarışlar</a>
-        <a href="#magaza">Mağaza</a>
-        <a href="#elaqe" class="btn btn-small">Əlaqə</a>
+        <a href="#haqqimizda" data-i18n="nav.about">Haqqımızda</a>
+        <a href="#xidmetler" data-i18n="nav.services">Xidmətlər</a>
+        <a href="#yarislar" data-i18n="nav.competitions">Yarışlar</a>
+        <a href="#magaza" data-i18n="nav.shop">Mağaza</a>
+        <a href="#elaqe" class="btn btn-small" data-i18n="nav.contact">Əlaqə</a>
       </nav>
     </div>
   </header>
@@ -27,12 +33,12 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <p class="eyebrow">Robototexnika · Azərbaycan</p>
-          <h1>Gələcəyin <span>robotlarını</span> bu gün qururuq</h1>
-          <p class="lead">Sifarişlə robot hazırlayırıq, beynəlxalq layihələrə dəstək veririk və komandaları qlobal robot yarışlarına hazırlayırıq. Robot kitləri, idarəetmə lövhələri, sensorlar və mühərriklər — hamısı bizdə.</p>
+          <p class="eyebrow" data-i18n="hero.eyebrow">Robototexnika · Azərbaycan</p>
+          <h1 data-i18n="hero.slogan">Zamanı <span>Texnologiyaya</span> çevirən brend</h1>
+          <p class="lead" data-i18n="hero.lead">Sifarişlə robot hazırlayırıq, beynəlxalq layihələrə dəstək veririk və komandaları qlobal robot yarışlarına hazırlayırıq. Robot kitləri, idarəetmə lövhələri, sensorlar və mühərriklər — hamısı bizdə.</p>
           <div class="hero-actions">
-            <a href="#elaqe" class="btn">Sifariş ver</a>
-            <a href="#magaza" class="btn btn-ghost">Məhsullara bax</a>
+            <a href="#elaqe" class="btn" data-i18n="hero.order">Sifariş ver</a>
+            <a href="#magaza" class="btn btn-ghost" data-i18n="hero.products">Məhsullara bax</a>
           </div>
         </div>
         <div class="hero-art"><img src="img/icon.png" alt="" aria-hidden="true"></div>
@@ -42,84 +48,84 @@
     <section id="haqqimizda" class="section">
       <div class="container two-col">
         <div>
-          <h2>Haqqımızda</h2>
-          <p>TimeTech Azerbaijan — robototexnika sahəsində ixtisaslaşmış komandadır. Fərdi sifarişlə robotlar hazırlayır, beynəlxalq layihələrdə iştirak edən komandalara texniki dəstək veririk.</p>
-          <p>Məqsədimiz Azərbaycanda robototexnikanı inkişaf etdirmək, gənc mühəndisləri qlobal yarışlara hazırlamaq və lazım olan hər bir komponenti əlçatan etməkdir.</p>
+          <h2 data-i18n="about.title">Haqqımızda</h2>
+          <p data-i18n="about.p1">TimeTech Azerbaijan — robototexnika sahəsində ixtisaslaşmış komandadır. Fərdi sifarişlə robotlar hazırlayır, beynəlxalq layihələrdə iştirak edən komandalara texniki dəstək veririk.</p>
+          <p data-i18n="about.p2">Məqsədimiz Azərbaycanda robototexnikanı inkişaf etdirmək, gənc mühəndisləri qlobal yarışlara hazırlamaq və lazım olan hər bir komponenti əlçatan etməkdir.</p>
         </div>
         <ul class="highlights">
-          <li><span>🤖</span><div><strong>Sifarişlə robot</strong><small>İdeyadan hazır robota qədər</small></div></li>
-          <li><span>🌍</span><div><strong>Beynəlxalq layihələr</strong><small>Texniki dəstək və məsləhət</small></div></li>
-          <li><span>🏆</span><div><strong>Qlobal yarışlar</strong><small>Hazırlıq və iştirak</small></div></li>
-          <li><span>🔧</span><div><strong>Kitlər və hissələr</strong><small>Lövhə, sensor, mühərrik</small></div></li>
+          <li><span>🤖</span><div><strong data-i18n="hl.1t">Sifarişlə robot</strong><small data-i18n="hl.1d">İdeyadan hazır robota qədər</small></div></li>
+          <li><span>🌍</span><div><strong data-i18n="hl.2t">Beynəlxalq layihələr</strong><small data-i18n="hl.2d">Texniki dəstək və məsləhət</small></div></li>
+          <li><span>🏆</span><div><strong data-i18n="hl.3t">Qlobal yarışlar</strong><small data-i18n="hl.3d">Hazırlıq və iştirak</small></div></li>
+          <li><span>🔧</span><div><strong data-i18n="hl.4t">Kitlər və hissələr</strong><small data-i18n="hl.4d">Lövhə, sensor, mühərrik</small></div></li>
         </ul>
       </div>
     </section>
 
     <section id="xidmetler" class="section alt">
       <div class="container">
-        <h2 class="center">Xidmətlərimiz</h2>
+        <h2 class="center" data-i18n="svc.title">Xidmətlərimiz</h2>
         <div class="cards">
-          <article class="card"><div class="icon">⚙️</div><h3>Sifarişlə robot hazırlanması</h3><p>Ehtiyacınıza uyğun robotun dizaynı, yığılması və proqramlaşdırılması — təhsil, yarış və ya sənaye üçün.</p></article>
-          <article class="card"><div class="icon">🌐</div><h3>Beynəlxalq layihələrə dəstək</h3><p>Beynəlxalq layihələrdə iştirak edən komandalara mühəndislik, komponent və məsləhət dəstəyi.</p></article>
-          <article class="card"><div class="icon">🏁</div><h3>Yarışlara hazırlıq</h3><p>Komandaların robotlarının qurulması, sınaqdan keçirilməsi və yarış strategiyasının hazırlanması.</p></article>
-          <article class="card"><div class="icon">💻</div><h3>Proqramlaşdırma</h3><p>Mikrokontrollerlərin proqramlaşdırılması, sensorların kalibrlənməsi və idarəetmə alqoritmləri.</p></article>
+          <article class="card"><div class="icon">⚙️</div><h3 data-i18n="svc.1t">Sifarişlə robot hazırlanması</h3><p data-i18n="svc.1d">Ehtiyacınıza uyğun robotun dizaynı, yığılması və proqramlaşdırılması — təhsil, yarış və ya sənaye üçün.</p></article>
+          <article class="card"><div class="icon">🌐</div><h3 data-i18n="svc.2t">Beynəlxalq layihələrə dəstək</h3><p data-i18n="svc.2d">Beynəlxalq layihələrdə iştirak edən komandalara mühəndislik, komponent və məsləhət dəstəyi.</p></article>
+          <article class="card"><div class="icon">🏁</div><h3 data-i18n="svc.3t">Yarışlara hazırlıq</h3><p data-i18n="svc.3d">Komandaların robotlarının qurulması, sınaqdan keçirilməsi və yarış strategiyasının hazırlanması.</p></article>
+          <article class="card"><div class="icon">💻</div><h3 data-i18n="svc.4t">Proqramlaşdırma</h3><p data-i18n="svc.4d">Mikrokontrollerlərin proqramlaşdırılması, sensorların kalibrlənməsi və idarəetmə alqoritmləri.</p></article>
         </div>
       </div>
     </section>
 
     <section id="yarislar" class="section">
       <div class="container">
-        <h2 class="center">Qlobal yarışlara qoşuluruq</h2>
-        <p class="center sub">Aşağıdakı kateqoriyalarda robotlar hazırlayır və komandalarla birlikdə yarışlarda iştirak edirik.</p>
+        <h2 class="center" data-i18n="comp.title">Qlobal yarışlara qoşuluruq</h2>
+        <p class="center sub" data-i18n="comp.sub">Aşağıdakı kateqoriyalarda robotlar hazırlayır və komandalarla birlikdə yarışlarda iştirak edirik.</p>
         <div class="tags">
-          <div class="tag"><strong>Mini Sumo</strong><small>Rinqdə rəqibi itələyən güclü, kompakt robotlar</small></div>
-          <div class="tag"><strong>Line Follower</strong><small>Xətti maksimum sürətlə izləyən robotlar</small></div>
-          <div class="tag"><strong>RoboSoccer</strong><small>Futbol oynayan robot komandaları</small></div>
-          <div class="tag"><strong>Sabahın Alimləri</strong><small>Gənc ixtiraçılar üçün layihə yarışması</small></div>
-          <div class="tag"><strong>Digər qlobal yarışlar</strong><small>Beynəlxalq robot olimpiadaları və çempionatlar</small></div>
+          <div class="tag"><strong>Mini Sumo</strong><small data-i18n="comp.sumo">Rinqdə rəqibi itələyən güclü, kompakt robotlar</small></div>
+          <div class="tag"><strong>Line Follower</strong><small data-i18n="comp.line">Xətti maksimum sürətlə izləyən robotlar</small></div>
+          <div class="tag"><strong>RoboSoccer</strong><small data-i18n="comp.soccer">Futbol oynayan robot komandaları</small></div>
+          <div class="tag"><strong data-i18n="comp.sat">Sabahın Alimləri</strong><small data-i18n="comp.satd">Gənc ixtiraçılar üçün layihə yarışması</small></div>
+          <div class="tag"><strong data-i18n="comp.other">Digər qlobal yarışlar</strong><small data-i18n="comp.otherd">Beynəlxalq robot olimpiadaları və çempionatlar</small></div>
         </div>
       </div>
     </section>
 
     <section id="magaza" class="section alt">
       <div class="container">
-        <h2 class="center">Robot kitləri və komponentlər</h2>
-        <p class="center sub">Robotunuzu özünüz qurmaq istəyirsiniz? Lazım olan hər şey bizdə var.</p>
+        <h2 class="center" data-i18n="shop.title">Robot kitləri və komponentlər</h2>
+        <p class="center sub" data-i18n="shop.sub">Robotunuzu özünüz qurmaq istəyirsiniz? Lazım olan hər şey bizdə var.</p>
         <div class="cards">
-          <article class="card shop"><div class="icon">📦</div><h3>Robot kitləri</h3><p>Mini Sumo, Line Follower və digər robotlar üçün tam dəstlər — yığılmağa hazır.</p></article>
-          <article class="card shop"><div class="icon">🧠</div><h3>İdarəetmə lövhələri</h3><p>Robotun "beyni" üçün mikrokontroller və idarəetmə lövhələri.</p></article>
-          <article class="card shop"><div class="icon">📡</div><h3>Sensorlar</h3><p>Xətt, məsafə, işıq, toqquşma və digər sensorlar.</p></article>
-          <article class="card shop"><div class="icon">🔩</div><h3>Mühərriklər</h3><p>DC, servo və reduktorlu mühərriklər, sürücülər və təkərlər.</p></article>
+          <article class="card shop"><div class="icon">📦</div><h3 data-i18n="shop.1t">Robot kitləri</h3><p data-i18n="shop.1d">Mini Sumo, Line Follower və digər robotlar üçün tam dəstlər — yığılmağa hazır.</p></article>
+          <article class="card shop"><div class="icon">🧠</div><h3 data-i18n="shop.2t">İdarəetmə lövhələri</h3><p data-i18n="shop.2d">Robotun "beyni" üçün mikrokontroller və idarəetmə lövhələri.</p></article>
+          <article class="card shop"><div class="icon">📡</div><h3 data-i18n="shop.3t">Sensorlar</h3><p data-i18n="shop.3d">Xətt, məsafə, işıq, toqquşma və digər sensorlar.</p></article>
+          <article class="card shop"><div class="icon">🔩</div><h3 data-i18n="shop.4t">Mühərriklər</h3><p data-i18n="shop.4d">DC, servo və reduktorlu mühərriklər, sürücülər və təkərlər.</p></article>
         </div>
-        <div class="center-btn"><a href="#elaqe" class="btn">Qiymət soruş</a></div>
+        <div class="center-btn"><a href="#elaqe" class="btn" data-i18n="shop.price">Qiymət soruş</a></div>
       </div>
     </section>
 
     <section id="elaqe" class="section">
       <div class="container two-col">
         <div>
-          <h2>Əlaqə</h2>
-          <p>Robot sifarişi, yarışa hazırlıq və ya komponent almaq üçün bizə yazın — ən qısa zamanda geri dönəcəyik.</p>
+          <h2 data-i18n="contact.title">Əlaqə</h2>
+          <p data-i18n="contact.text">Robot sifarişi, yarışa hazırlıq və ya komponent almaq üçün bizə yazın — ən qısa zamanda geri dönəcəyik.</p>
           <ul class="contact">
-            <li>📍 Bakı, Azərbaycan</li>
+            <li>📍 <span data-i18n="contact.city">Bakı, Azərbaycan</span></li>
             <li>📞 <a href="tel:+994503733305">+994 50 373 33 05</a></li>
             <li>✉️ <a href="mailto:timetech.az@gmail.com">timetech.az@gmail.com</a></li>
           </ul>
         </div>
         <form class="form" id="contact-form">
-          <label>Ad, soyad<input name="name" required></label>
-          <label>E-poçt<input type="email" name="email" required></label>
-          <label>Mövzu
+          <label><span data-i18n="form.name">Ad, soyad</span><input name="name" required></label>
+          <label><span data-i18n="form.email">E-poçt</span><input type="email" name="email" required></label>
+          <label><span data-i18n="form.topic">Mövzu</span>
             <select name="topic">
-              <option>Robot sifarişi</option>
-              <option>Yarışa hazırlıq</option>
-              <option>Kit / komponent almaq</option>
-              <option>Beynəlxalq layihə</option>
-              <option>Digər</option>
+              <option data-i18n="form.t1">Robot sifarişi</option>
+              <option data-i18n="form.t2">Yarışa hazırlıq</option>
+              <option data-i18n="form.t3">Kit / komponent almaq</option>
+              <option data-i18n="form.t4">Beynəlxalq layihə</option>
+              <option data-i18n="form.t5">Digər</option>
             </select>
           </label>
-          <label>Mesaj<textarea name="message" rows="4" required></textarea></label>
-          <button class="btn" type="submit">Göndər</button>
+          <label><span data-i18n="form.msg">Mesaj</span><textarea name="message" rows="4" required></textarea></label>
+          <button class="btn" type="submit" data-i18n="form.send">Göndər</button>
           <p class="form-note" aria-live="polite"></p>
         </form>
       </div>
@@ -129,7 +135,8 @@
   <footer class="footer">
     <div class="container">
       <img src="img/logo.png" alt="TimeTech" class="footer-logo">
-      <p>© <span id="year"></span> TimeTech Azerbaijan. Bütün hüquqlar qorunur.</p>
+      <p class="footer-slogan" data-i18n="footer.slogan">Zamanı Texnologiyaya çevirən brend</p>
+      <p>© <span id="year"></span> TimeTech Azerbaijan. <span data-i18n="footer.rights">Bütün hüquqlar qorunur.</span></p>
     </div>
   </footer>
 
