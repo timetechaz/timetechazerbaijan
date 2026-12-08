@@ -106,3 +106,4 @@ h2.center { text-align: center; }
 }
 .two-col > *, .hero-grid > * { min-width: 0; }
 .contact a { overflow-wrap: anywhere; }
+.footer-insta { display: inline-block; margin-bottom: .6rem; font-weight: 600; }
