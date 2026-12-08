@@ -28,6 +28,6 @@ document.getElementById('contact-form').addEventListener('submit', e => {
   e.preventDefault();
   const f = new FormData(e.target);
   const body = `${f.get('message')}\n\n— ${f.get('name')} (${f.get('email')})`;
-  window.location.href = `mailto:info@timetech.az?subject=${encodeURIComponent('Saytdan müraciət: ' + f.get('topic'))}&body=${encodeURIComponent(body)}`;
+  window.location.href = `mailto:timetech.az@gmail.com?subject=${encodeURIComponent('Saytdan müraciət: ' + f.get('topic'))}&body=${encodeURIComponent(body)}`;
   e.target.querySelector('.form-note').textContent = 'Təşəkkürlər! E-poçt proqramınız açılır.';
 });
