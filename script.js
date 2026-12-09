@@ -91,7 +91,7 @@ const EN = {
   'nav.contact': 'Contact',
 
   'hero.eyebrow': 'Local engineering. Real technology.',
-  'hero.slogan': 'We turn time into <span>technology</span>.',
+  'hero.slogan': 'The brand that turns time into <span>technology</span>',
   'hero.lead': 'TimeTech Azerbaijan is an engineering brand that turns ideas into real technology. We bring together design, prototyping, programming, assembly and testing across robotics, electronics, embedded systems, PCB and IoT.',
   'hero.cta': 'Discuss your project',
   'hero.cta2': 'View services',
@@ -103,7 +103,7 @@ const EN = {
   'story.p3': 'To us, a robot is not just a moving mechanism. It is mechanics, electronics, software and engineering thinking combined into one system. The same principle applies to PCBs, embedded systems, IoT projects and custom technology prototypes.',
   'story.p4': 'TimeTech Azerbaijan does not settle for taking technology as a finished product. We focus on understanding how it works, showing how it is built and creating new solutions that fit the need.',
   'story.p5': 'Growing local engineering capability, turning ideas into prototypes and prototypes into working technology — this is the core of the TimeTech story.',
-  'story.manifest': 'TIME TECH — WE TURN TIME INTO TECHNOLOGY.',
+  'story.manifest': 'TIME TECH — THE BRAND THAT TURNS TIME INTO TECHNOLOGY',
 
   'mv.mission': 'Mission',
   'mv.missionText': 'To turn engineering and technology into accessible, applicable solutions that deliver real results — taking ideas from design to a working prototype.',
@@ -168,12 +168,12 @@ const EN = {
   'form.t1': 'Robot project', 'form.t2': 'Electronics / PCB', 'form.t3': 'IoT / embedded system',
   'form.t4': 'Competition preparation', 'form.t5': 'Buy components', 'form.t6': 'Other',
 
-  'footer.slogan': 'We turn time into technology.',
+  'footer.slogan': 'The brand that turns time into technology',
   'footer.rights': 'All rights reserved.',
 };
 const META = {
-  az: { title: 'TimeTech Azerbaijan — Zamanı texnologiyaya çeviririk', thanks: 'Təşəkkürlər! E-poçt proqramınız açılır.', subject: 'Saytdan müraciət' },
-  en: { title: 'TimeTech Azerbaijan — We turn time into technology', thanks: 'Thank you! Your email app is opening.', subject: 'Website enquiry' },
+  az: { title: 'TimeTech Azerbaijan — Zamanı Texnologiyaya çevirən brend', thanks: 'Təşəkkürlər! E-poçt proqramınız açılır.', subject: 'Saytdan müraciət' },
+  en: { title: 'TimeTech Azerbaijan — The brand that turns time into technology', thanks: 'Thank you! Your email app is opening.', subject: 'Website enquiry' },
 };
 
 const i18nEls = document.querySelectorAll('[data-i18n]');
