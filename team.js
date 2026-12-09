@@ -53,7 +53,7 @@ const TEAM = [
     role: 'Hardware Design Engineer',
     spec: 'Electronics · Embedded Systems · IoT',
     tags: ['PCB Design', 'Embedded Systems', 'IoT', 'Arduino & STM32', 'Hardware Design'],
-    now: 'Avicom',
+    now: 'Avicom — Hardware Design Engineer',
     az: 'Elektronika, Hardware Design, PCB Design, Embedded Systems, IoT və Smart Controller texnologiyaları üzrə ixtisaslaşmış mühəndis.',
     en: 'Engineer specialised in electronics, hardware design, PCB design, embedded systems, IoT and smart controller technologies.',
     tt: [
