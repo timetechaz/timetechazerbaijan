@@ -67,17 +67,32 @@ function renderTeam() {
   document.querySelector('.nav-team').hidden = !has;
   if (!has) return;
   const l = typeof lang === 'string' ? lang : 'az';
-  box.innerHTML = TEAM.map(m => {
+  box.innerHTML = TEAM.map((m, i) => {
     const initials = m.name.split(' ').map(w => w[0]).join('').slice(0, 2);
-    const bio = l === 'en' ? m.bioEn : m.bioAz;
     return `<article class="member">
       <div class="m-photo">${m.photo ? `<img src="img/team/${esc(m.photo)}" alt="${esc(m.name)}" loading="lazy">` : `<span>${esc(initials)}</span>`}</div>
       <h3>${esc(m.name)}</h3>
-      <p class="m-role">${esc(m[l] || m.az || '')}</p>
-      ${bio ? `<p class="m-bio">${esc(bio)}</p>` : ''}
+      <p class="m-role">${esc(m.role || '')}</p>
+      ${m.spec ? `<p class="m-spec">${esc(m.spec)}</p>` : ''}
+      ${m[l] ? `<p class="m-bio">${esc(m[l])}</p>` : ''}
+      ${m.tags ? `<ul class="m-tags">${m.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
+      ${m.poster ? `<button type="button" class="btn btn-ghost btn-small m-more" data-i="${i}">${l === 'en' ? 'More' : 'Ətraflı'}</button>` : ''}
     </article>`;
   }).join('');
 }
+// Plakat pəncərəsi
+const posterBox = document.getElementById('poster');
+document.getElementById('team').addEventListener('click', e => {
+  const b = e.target.closest('.m-more');
+  if (!b) return;
+  const m = TEAM[+b.dataset.i];
+  posterBox.querySelector('img').src = 'img/team/' + m.poster;
+  posterBox.querySelector('img').alt = m.name;
+  posterBox.hidden = false;
+  posterBox.querySelector('.poster-close').focus();
+});
+posterBox.addEventListener('click', e => { if (e.target === posterBox || e.target.closest('.poster-close')) posterBox.hidden = true; });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') posterBox.hidden = true; });
 
 // ---------- Dil seçimi (AZ / EN) ----------
 // Azərbaycan mətni HTML-in özündədir; ingilis tərcümələri buradadır.
@@ -143,6 +158,7 @@ const EN = {
 
   'team.kicker': 'Our team',
   'team.title': 'The engineers behind the projects',
+  'team.sub': 'Different skills. A shared goal. One team.',
 
   'comp.kicker': 'Competitions',
   'comp.title': 'Don’t search for a robot. Have your own built.',
