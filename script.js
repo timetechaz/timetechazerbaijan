@@ -104,6 +104,50 @@ function renderCourses() {
   });
 }
 
+// Təlim haqqında ətraflı pəncərə
+const CM_LABELS = {
+  az: { who: 'Kimin üçündür?', why: 'Bu dərs nə üçündür?', learn: 'Nə öyrədir?', projects: 'Dərsdə qurulan layihələr', result: 'Dərsin sonunda', apply: 'Bu təlimə müraciət et' },
+  en: { who: 'Who is it for?', why: 'Why this course?', learn: 'What you will learn', projects: 'Projects built in class', result: 'By the end of the course', apply: 'Apply for this training' },
+};
+const cmodal = document.getElementById('cmodal');
+let cmLast = null;
+function openCourse(card) {
+  const key = card.dataset.course;
+  const d = typeof COURSES !== 'undefined' && COURSES[key] && COURSES[key][lang];
+  if (!d) return;
+  const L = CM_LABELS[lang];
+  const group = card.closest('.tr-group').querySelector('.tr-badge').textContent;
+  cmodal.querySelector('.cm-ic').textContent = card.querySelector('.c-ic').textContent;
+  cmodal.querySelector('.cm-group').textContent = group;
+  cmodal.querySelector('h3').textContent = card.querySelector('h4').textContent;
+  cmodal.querySelector('.cm-body').innerHTML = `
+    <div class="cm-row"><h4>${L.who}</h4><p>${esc(d.who)}</p></div>
+    <div class="cm-row"><h4>${L.why}</h4><p>${esc(d.why)}</p></div>
+    <div class="cm-row"><h4>${L.learn}</h4><ul class="cm-list">${d.learn.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+    <div class="cm-row"><h4>${L.projects}</h4><ul class="cm-chips">${d.projects.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+    <div class="cm-row cm-result"><h4>${L.result}</h4><p>${esc(d.result)}</p></div>`;
+  const apply = cmodal.querySelector('.cm-apply');
+  apply.href = card.querySelector('.c-btn').href;
+  apply.textContent = L.apply;
+  cmLast = card.querySelector('.c-more');
+  cmodal.hidden = false;
+  document.body.style.overflow = 'hidden';
+  cmodal.querySelector('.cm-box').scrollTop = 0;
+  cmodal.querySelector('.cm-close').focus();
+}
+function closeCourse() {
+  if (cmodal.hidden) return;
+  cmodal.hidden = true;
+  document.body.style.overflow = '';
+  if (cmLast) cmLast.focus();
+}
+document.getElementById('telimler').addEventListener('click', e => {
+  const b = e.target.closest('.c-more');
+  if (b) openCourse(b.closest('.course'));
+});
+cmodal.addEventListener('click', e => { if (e.target === cmodal || e.target.closest('.cm-close')) closeCourse(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCourse(); });
+
 // ---------- Dil seçimi (AZ / EN) ----------
 // Azərbaycan mətni HTML-in özündədir; ingilis tərcümələri buradadır.
 const EN = {
@@ -206,6 +250,7 @@ const EN = {
   'tr.5t': 'PCB design lessons', 'tr.5d': 'From schematic to board: component placement, routing, Gerber files and preparing for manufacturing.',
   'tr.6t': 'Robotics lessons', 'tr.6d': 'Mechanics, electronics and software in one system: motor control, sensors, PID and competition robots.',
   'tr.apply': 'Apply',
+  'tr.more': 'Details',
   'form.t7': 'Trainings',
 
   'footer.slogan': 'The brand that turns time into technology',
