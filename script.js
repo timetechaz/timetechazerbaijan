@@ -35,7 +35,7 @@ function renderShop() {
     const c = CATS[p.cat];
     const wa = `https://wa.me/${WA}?text=${encodeURIComponent(UI[l].msg + p.name)}`;
     return `<article class="product">
-      <div class="p-icon">${c.icon}</div>
+      <div class="p-img"><img src="img/products/${p.img}.jpg" alt="${esc(p.name)}" loading="lazy"></div>
       <span class="p-cat">${esc(c[l])}</span>
       <h3>${esc(p.name)}</h3>
       <p>${esc(p[l])}</p>

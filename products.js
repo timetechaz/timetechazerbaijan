@@ -1,108 +1,73 @@
-// Məhsul kataloqu. Yeni məhsul əlavə etmək üçün siyahıya bir sətir əlavə edin.
-// cat: kateqoriya açarı (CATS-dan), name: məhsulun adı, az / en: qısa izah.
-// Lazım olmayan məhsulu silmək üçün sətri silin.
+// Məhsul kataloqu (Robotiks satış siyahısından).
+// Yeni məhsul: siyahıya bir sətir əlavə edin, şəklini img/products/ qovluğuna qoyun.
+// cat: kateqoriya açarı (CATS-dan), img: şəkil faylı, name: ad, az / en: qısa izah.
 
 const CATS = {
-  kits:    { icon: '📦', az: 'Arduino dəstləri',      en: 'Arduino kits' },
-  robots:  { icon: '🤖', az: 'Robot dəstləri',        en: 'Robot kits' },
-  boards:  { icon: '🧠', az: 'İdarəetmə lövhələri',   en: 'Control boards' },
-  sensors: { icon: '📡', az: 'Sensorlar',             en: 'Sensors' },
-  motors:  { icon: '⚙️', az: 'Mühərriklər və sürücülər', en: 'Motors and drivers' },
-  modules: { icon: '🧩', az: 'Modullar',              en: 'Modules' },
-  power:   { icon: '🔋', az: 'Qidalanma',             en: 'Power' },
-  parts:   { icon: '🔧', az: 'Aksesuarlar',           en: 'Accessories' },
+  kits:    { icon: '📦', az: 'Arduino və starter kitlər', en: 'Arduino & starter kits' },
+  boards:  { icon: '🧠', az: 'Lövhələr',                  en: 'Boards' },
+  motors:  { icon: '⚙️', az: 'Motorlar və servolar',      en: 'Motors & servos' },
+  sensors: { icon: '📡', az: 'Modullar və sensorlar',     en: 'Modules & sensors' },
+  robots:  { icon: '🤖', az: 'Robot dəstləri',            en: 'Robot kits' },
+  drone:   { icon: '🚁', az: 'Dron hissələri',            en: 'Drone parts' },
+  tools:   { icon: '🛠️', az: 'Alətlər',                   en: 'Tools' },
 };
 
 const PRODUCTS = [
-  // Arduino dəstləri
-  { cat: 'kits', name: 'Arduino Uno Starter Kit', az: 'Yeni başlayanlar üçün: Uno lövhəsi, breadboard, LED-lər, sensorlar və kabellər.', en: 'For beginners: Uno board, breadboard, LEDs, sensors and wires.' },
-  { cat: 'kits', name: 'Arduino Mega 2560 Kit', az: 'Böyük layihələr üçün Mega lövhəsi və geniş komponent dəsti.', en: 'Mega board and a large component set for bigger projects.' },
-  { cat: 'kits', name: 'Arduino Nano Kit', az: 'Kompakt layihələr üçün Nano lövhəsi və əsas komponentlər.', en: 'Nano board and basic parts for compact projects.' },
-  { cat: 'kits', name: '37 in 1 Sensor Kit', az: '37 müxtəlif sensor modulu bir qutuda.', en: '37 different sensor modules in one box.' },
-  { cat: 'kits', name: 'ESP32 IoT Kit', az: 'Wi-Fi və Bluetooth ilə IoT layihələri üçün dəst.', en: 'Kit for IoT projects with Wi-Fi and Bluetooth.' },
+  // Arduino və starter kitlər
+  { cat: 'kits', img: 'p01', name: 'LAFVIN Basic Starter Kit (Arduino Uno R3)', az: 'Uno R3 lövhəsi, komponentlər və təlimatla əsas başlanğıc dəsti.', en: 'Basic starter set with Uno R3 board, components and tutorial.' },
+  { cat: 'kits', img: 'p02', name: 'KUONGSHUN Super Starter Kit (Arduino UNO)', az: 'Breadboard, 1602 IIC ekran, kabellər, R3 lövhəsi və təlimat.', en: 'Breadboard, 1602 IIC display, jumper wires, R3 board and tutorial.' },
+  { cat: 'kits', img: 'p03', name: 'Robotlinking Starter Kit (Arduino UNO R3)', az: 'Təlimatlı geniş başlanğıc dəsti.', en: 'Comprehensive starter kit with tutorial.' },
+  { cat: 'kits', img: 'p04', name: 'Robotlinking Super RFID Learning Starter Kit', az: 'RFID modulu daxil olmaqla öyrənmə dəsti.', en: 'Learning kit including an RFID module.' },
+  { cat: 'kits', img: 'p05', name: '45 in 1 Sensor Modules Kit', az: '45 müxtəlif sensor modulu qutuda.', en: '45 different sensor modules in a box.' },
+  { cat: 'kits', img: 'p06', name: '6-in-1 Educational Robotics Kit for Kids', az: 'Uşaqlar üçün 6 fərqli robot yığmaq imkanı verən təhsil dəsti.', en: 'Educational kit to build 6 different robots, for kids.' },
+  { cat: 'kits', img: 'p07', name: 'DIY STEM Electric Spider Robot Kit', az: 'Yığılan elektrik hörümçək robot — STEM dəsti.', en: 'Build-your-own electric spider robot — STEM kit.' },
+
+  // Lövhələr
+  { cat: 'boards', img: 'p08', name: 'UNO R3 ATmega328P / CH340 Development Board Kit', az: 'UNO R3 lövhəsi və əlavə komponentlərlə dəst.', en: 'UNO R3 board set with extra components.' },
+  { cat: 'boards', img: 'p09', name: 'Robotlinking Nano V3.0 (CH340 / ATmega328P)', az: 'Kompakt, breadboard-a uyğun Nano lövhəsi.', en: 'Compact, breadboard-friendly Nano board.' },
+  { cat: 'boards', img: 'p10', name: 'ESP32 Development Board (WiFi / BLE, Dual-Core)', az: 'Wi-Fi və Bluetooth ilə iki nüvəli lövhə.', en: 'Dual-core board with Wi-Fi and Bluetooth.' },
+  { cat: 'boards', img: 'p11', name: 'ESP32-CAM WiFi Camera Module (OV2640)', az: 'Kameralı Wi-Fi modulu — görüntü layihələri üçün.', en: 'Wi-Fi module with camera for vision projects.' },
+  { cat: 'boards', img: 'p12', name: 'Seeed Studio XIAO RP2040', az: 'Çox kiçik ölçülü RP2040 lövhəsi.', en: 'Tiny RP2040 development board.' },
+  { cat: 'boards', img: 'p13', name: 'Seeed Studio XIAO ESP32C3', az: 'Wi-Fi/BLE ilə çox kiçik ESP32-C3 lövhəsi.', en: 'Tiny ESP32-C3 board with Wi-Fi/BLE.' },
+
+  // Motorlar və servolar
+  { cat: 'motors', img: 'p14', name: 'SG90 9G Micro Servo', az: '9 qramlıq mikro servo motor.', en: '9 g micro servo motor.' },
+  { cat: 'motors', img: 'p15', name: 'MG90S / SG90 9G Micro Servo', az: 'Metal (MG90S) və plastik (SG90) dişli mikro servo.', en: 'Micro servo with metal (MG90S) or plastic (SG90) gears.' },
+  { cat: 'motors', img: 'p16', name: 'MG996R High-Torque Digital Servo', az: 'Yüksək torklu rəqəmsal servo motor.', en: 'High-torque digital servo motor.' },
+  { cat: 'motors', img: 'p17', name: 'TT Motor + Wheel Set', az: 'Robot maşınlar üçün TT motor və təkər dəsti.', en: 'TT motor and wheel set for robot cars.' },
+  { cat: 'motors', img: 'p18', name: 'HPCB N30 Micro Metal Gear Motor 12V', az: 'Metal reduktorlu mikro motor. 100 / 500 / 1000 / 1500 RPM variantları.', en: 'Micro metal gear motor. 100 / 500 / 1000 / 1500 RPM options.' },
+  { cat: 'motors', img: 'p22', name: 'N20 / N30 Mini Metal Gear Motor 12V (no encoder)', az: 'Enkodersiz mini reduktorlu motor. 100 / 500 / 1000 / 1500 RPM variantları.', en: 'Mini gear motor without encoder. 100 / 500 / 1000 / 1500 RPM options.' },
+
+  // Modullar və sensorlar
+  { cat: 'sensors', img: 'p26', name: 'TB6612FNG Motor Driver Module', az: 'Kiçik və səmərəli ikiqat motor sürücüsü.', en: 'Small, efficient dual motor driver.' },
+  { cat: 'sensors', img: 'p27', name: 'Robotlinking L293D Motor Driver Shield', az: 'Arduino üçün motor sürücü shield-i.', en: 'Motor driver shield for Arduino.' },
+  { cat: 'sensors', img: 'p28', name: 'Robotlinking LM2596S DC-DC Step-Down Module', az: 'Gərginliyi azaldan tənzimlənən çevirici.', en: 'Adjustable step-down voltage converter.' },
+  { cat: 'sensors', img: 'p29', name: '5-Way TCRT5000 Line Tracking Sensor', az: '5 kanallı xətt izləmə sensoru — Line Follower üçün.', en: '5-channel line tracking sensor for line followers.' },
+  { cat: 'sensors', img: 'p30', name: 'E18-D50NK IR Photoelectric Sensor', az: 'Tənzimlənən infraqırmızı maneə sensoru.', en: 'Adjustable infrared obstacle sensor.' },
+  { cat: 'sensors', img: 'p31', name: 'FS80NK IR Photoelectric Sensor', az: 'İnfraqırmızı fotoelektrik sensor — Mini Sumo üçün.', en: 'Infrared photoelectric sensor for Mini Sumo.' },
+  { cat: 'sensors', img: 'p32', name: 'FS50NK / FS80NK Diffuse IR Sensor', az: 'Diffuz infraqırmızı məsafə sensoru.', en: 'Diffuse infrared distance sensor.' },
+  { cat: 'sensors', img: 'p33', name: 'GY-9250 / MPU-9250 9-Axis IMU', az: '9 oxlu giroskop, akselerometr və maqnitometr.', en: '9-axis gyroscope, accelerometer and magnetometer.' },
+  { cat: 'sensors', img: 'p34', name: 'GY-31 TCS230 / TCS3200 Color Sensor', az: 'Rəng tanıma sensoru.', en: 'Colour recognition sensor.' },
+  { cat: 'sensors', img: 'p35', name: 'GY-906 MLX90614 IR Temperature Sensor', az: 'Təmassız infraqırmızı temperatur sensoru.', en: 'Non-contact infrared temperature sensor.' },
 
   // Robot dəstləri
-  { cat: 'robots', name: 'Mini Sumo Robot Kit', az: 'Mini Sumo yarışları üçün şassi, mühərrik, sensor və bıçaq.', en: 'Chassis, motors, sensors and blade for Mini Sumo contests.' },
-  { cat: 'robots', name: 'Line Follower Robot Kit', az: 'Sürətli xətt izləyən robot üçün tam dəst.', en: 'Complete kit for a fast line-following robot.' },
-  { cat: 'robots', name: 'Smart Robot Car 2WD', az: 'İki təkərli, maneədən qaçan və xətt izləyən robot maşın.', en: 'Two-wheel robot car: obstacle avoiding and line following.' },
-  { cat: 'robots', name: 'Smart Robot Car 4WD', az: 'Dörd təkərli, Bluetooth ilə idarə olunan robot maşın.', en: 'Four-wheel robot car with Bluetooth control.' },
-  { cat: 'robots', name: 'RoboSoccer Robot Kit', az: 'Robot futbolu üçün çevik robot dəsti.', en: 'Agile robot kit for robot soccer.' },
-  { cat: 'robots', name: 'Robotic Arm Kit (4 DOF)', az: 'Servo mühərrikli 4 oxlu robot qol.', en: '4-axis robot arm driven by servos.' },
-  { cat: 'robots', name: 'Bipedal Robot Kit', az: 'Yeriyən və rəqs edən iki ayaqlı robot.', en: 'Two-legged robot that walks and dances.' },
+  { cat: 'robots', img: 'p36', name: 'DIY D2-1 Intelligent Line Tracking Car Kit', az: 'Xətt izləyən robot maşın — yığmaq üçün dəst.', en: 'Line-following robot car — build-it-yourself kit.' },
+  { cat: 'robots', img: 'p37', name: 'Robotlinking 2WD Smart Robot Car Chassis Kit', az: 'İki təkərli robot maşın şassisi.', en: 'Two-wheel robot car chassis.' },
+  { cat: 'robots', img: 'p38', name: 'Robotlinking 4WD Smart Robot Car Chassis Kit', az: 'Dörd təkərli robot maşın şassisi.', en: 'Four-wheel robot car chassis.' },
+  { cat: 'robots', img: 'p39', name: 'ACEBOTT ESP32 Robotic Arm Car Kit', az: 'ESP32 ilə idarə olunan robot qollu maşın.', en: 'ESP32-controlled car with robotic arm.' },
+  { cat: 'robots', img: 'p40', name: 'ACEBOTT ESP32 Mecanum Wheel Robot Car', az: 'Mecanum təkərli, joystick pultlu robot maşın.', en: 'Mecanum-wheel robot car with joystick remote.' },
+  { cat: 'robots', img: 'p41', name: 'LAFVIN ESP32 Camera Smart Car Kit', az: 'ESP32 kameralı tam versiya robot maşın dəsti.', en: 'Full-version smart car kit with ESP32 camera.' },
 
-  // İdarəetmə lövhələri
-  { cat: 'boards', name: 'Arduino Uno R3', az: 'Ən populyar mikrokontroller lövhəsi (ATmega328P).', en: 'The most popular microcontroller board (ATmega328P).' },
-  { cat: 'boards', name: 'Arduino Nano', az: 'Kiçik ölçülü, breadboard-a uyğun lövhə.', en: 'Small, breadboard-friendly board.' },
-  { cat: 'boards', name: 'Arduino Mega 2560', az: '54 rəqəmsal girişi olan güclü lövhə.', en: 'Powerful board with 54 digital pins.' },
-  { cat: 'boards', name: 'Arduino Pro Mini', az: 'Robotlar üçün çox kiçik və yüngül lövhə.', en: 'Very small, light board for robots.' },
-  { cat: 'boards', name: 'Arduino Leonardo', az: 'USB klaviatura/siçan kimi işləyə bilən lövhə.', en: 'Board that can act as a USB keyboard/mouse.' },
-  { cat: 'boards', name: 'ESP32 DevKit', az: 'Wi-Fi + Bluetooth, iki nüvəli güclü lövhə.', en: 'Dual-core board with Wi-Fi + Bluetooth.' },
-  { cat: 'boards', name: 'ESP8266 NodeMCU', az: 'Wi-Fi ilə ucuz IoT lövhəsi.', en: 'Low-cost IoT board with Wi-Fi.' },
-  { cat: 'boards', name: 'Raspberry Pi Pico', az: 'RP2040 çipli, MicroPython dəstəkli lövhə.', en: 'RP2040 board with MicroPython support.' },
-  { cat: 'boards', name: 'Raspberry Pi 5', az: 'Süni intellekt və görüntü emalı üçün mini kompüter.', en: 'Mini computer for AI and image processing.' },
-  { cat: 'boards', name: 'STM32 Blue Pill', az: 'Sürətli 32-bit ARM mikrokontroller lövhəsi.', en: 'Fast 32-bit ARM microcontroller board.' },
-  { cat: 'boards', name: 'Sensor Shield v5', az: 'Uno üçün sensor və servo qoşma lövhəsi.', en: 'Sensor and servo expansion shield for Uno.' },
+  // Dron hissələri
+  { cat: 'drone', img: 'p42', name: 'A2212 2200KV Brushless Motor + 30A ESC + 8045 Propellers', az: 'Fırçasız motor, 30A ESC və pervane dəsti.', en: 'Brushless motor, 30A ESC and propeller set.' },
+  { cat: 'drone', img: 'p43', name: 'A2212 Brushless Motor 930KV–2700KV', az: 'Müxtəlif KV variantlarında fırçasız motor.', en: 'Brushless motor in several KV options.' },
+  { cat: 'drone', img: 'p44', name: 'CADDX Ratel 2 V2 1200TVL FPV Camera', az: 'FPV dronlar üçün kamera.', en: 'Camera for FPV drones.' },
+  { cat: 'drone', img: 'p45', name: 'FPV VTX 1.2GHz 800mW Video Transmitter', az: 'FPV video ötürücü.', en: 'FPV video transmitter.' },
+  { cat: 'drone', img: 'p46', name: 'BrotherHobby LPD 2806.5 Long-Range Motor (CW)', az: 'Uzaq məsafəli dronlar üçün fırçasız motor.', en: 'Brushless motor for long-range drones.' },
 
-  // Sensorlar
-  { cat: 'sensors', name: 'HC-SR04', az: 'Ultrasəs məsafə sensoru (2–400 sm).', en: 'Ultrasonic distance sensor (2–400 cm).' },
-  { cat: 'sensors', name: 'TCRT5000', az: 'İnfraqırmızı xətt sensoru.', en: 'Infrared line sensor.' },
-  { cat: 'sensors', name: 'QTR-8 Line Sensor Array', az: '8 kanallı xətt sensoru — Line Follower üçün.', en: '8-channel line sensor array for line followers.' },
-  { cat: 'sensors', name: 'Sharp IR Distance Sensor', az: 'Analoq infraqırmızı məsafə sensoru — Mini Sumo üçün.', en: 'Analog IR distance sensor for Mini Sumo.' },
-  { cat: 'sensors', name: 'VL53L0X ToF', az: 'Lazer məsafə sensoru, yüksək dəqiqlik.', en: 'Laser time-of-flight distance sensor.' },
-  { cat: 'sensors', name: 'MPU6050', az: 'Giroskop və akselerometr (6 ox).', en: 'Gyroscope and accelerometer (6 axis).' },
-  { cat: 'sensors', name: 'IR Obstacle Sensor', az: 'Maneə aşkarlayan infraqırmızı sensor.', en: 'Infrared obstacle detection sensor.' },
-  { cat: 'sensors', name: 'TCS3200 Color Sensor', az: 'Rəng tanıma sensoru.', en: 'Colour recognition sensor.' },
-  { cat: 'sensors', name: 'DHT11 / DHT22', az: 'Temperatur və rütubət sensoru.', en: 'Temperature and humidity sensor.' },
-  { cat: 'sensors', name: 'HC-SR501 PIR', az: 'Hərəkət sensoru.', en: 'Motion sensor.' },
-  { cat: 'sensors', name: 'LDR Light Sensor', az: 'İşıq səviyyəsi sensoru.', en: 'Light level sensor.' },
-  { cat: 'sensors', name: 'Sound Sensor', az: 'Səs səviyyəsi sensoru.', en: 'Sound level sensor.' },
-  { cat: 'sensors', name: 'Flame Sensor', az: 'Alov aşkarlayan sensor.', en: 'Flame detection sensor.' },
-  { cat: 'sensors', name: 'Soil Moisture Sensor', az: 'Torpaq nəmliyi sensoru — ağıllı bağ layihələri üçün.', en: 'Soil moisture sensor for smart garden projects.' },
-  { cat: 'sensors', name: 'MQ-2 Gas Sensor', az: 'Qaz və tüstü sensoru.', en: 'Gas and smoke sensor.' },
-
-  // Mühərriklər və sürücülər
-  { cat: 'motors', name: 'N20 Micro Gear Motor', az: 'Mini Sumo və Line Follower üçün kiçik reduktorlu mühərrik.', en: 'Small geared motor for Mini Sumo and line followers.' },
-  { cat: 'motors', name: 'TT Gear Motor', az: 'Robot maşınlar üçün sarı reduktorlu mühərrik.', en: 'Yellow geared motor for robot cars.' },
-  { cat: 'motors', name: 'JGA25-370 Gear Motor', az: 'Güclü metal reduktorlu DC mühərrik.', en: 'Strong DC motor with metal gearbox.' },
-  { cat: 'motors', name: 'SG90 Micro Servo', az: '9 qramlıq kiçik servo mühərrik.', en: '9 g micro servo motor.' },
-  { cat: 'motors', name: 'MG996R Servo', az: 'Metal dişli, yüksək güclü servo.', en: 'High-torque servo with metal gears.' },
-  { cat: 'motors', name: '28BYJ-48 + ULN2003', az: 'Addım mühərriki və sürücü lövhəsi.', en: 'Stepper motor with driver board.' },
-  { cat: 'motors', name: 'NEMA 17 Stepper', az: '3D printer və CNC üçün addım mühərriki.', en: 'Stepper motor for 3D printers and CNC.' },
-  { cat: 'motors', name: 'L298N Motor Driver', az: 'İki DC mühərrik üçün sürücü.', en: 'Driver for two DC motors.' },
-  { cat: 'motors', name: 'TB6612FNG Motor Driver', az: 'Kiçik və səmərəli mühərrik sürücüsü — yarış robotları üçün.', en: 'Small, efficient driver for competition robots.' },
-  { cat: 'motors', name: 'DRV8833 Motor Driver', az: 'Aşağı gərginlikli ikiqat mühərrik sürücüsü.', en: 'Low-voltage dual motor driver.' },
-  { cat: 'motors', name: 'A4988 Stepper Driver', az: 'Addım mühərriki sürücüsü.', en: 'Stepper motor driver.' },
-  { cat: 'motors', name: 'PCA9685 Servo Driver', az: '16 kanallı servo idarəetmə lövhəsi.', en: '16-channel servo controller.' },
-
-  // Modullar
-  { cat: 'modules', name: 'HC-05 Bluetooth', az: 'Robotu telefondan idarə etmək üçün Bluetooth modulu.', en: 'Bluetooth module to control robots from a phone.' },
-  { cat: 'modules', name: 'nRF24L01', az: 'Simsiz radio rabitə modulu.', en: 'Wireless radio module.' },
-  { cat: 'modules', name: 'RC522 RFID', az: 'Kart oxuyucu RFID modulu.', en: 'RFID card reader module.' },
-  { cat: 'modules', name: 'Relay Module', az: '1/2/4 kanallı rele modulu.', en: '1/2/4-channel relay module.' },
-  { cat: 'modules', name: 'LCD 16x2 I2C', az: 'I2C adapterli mətn ekranı.', en: 'Character display with I2C adapter.' },
-  { cat: 'modules', name: 'OLED 0.96"', az: 'Kiçik, parlaq qrafik ekran.', en: 'Small, bright graphic display.' },
-  { cat: 'modules', name: 'MAX7219 8x8 Matrix', az: 'LED matris ekran.', en: 'LED matrix display.' },
-  { cat: 'modules', name: 'DS3231 RTC', az: 'Dəqiq real vaxt saatı modulu.', en: 'Precise real-time clock module.' },
-  { cat: 'modules', name: 'Micro SD Module', az: 'Məlumatları kartda saxlamaq üçün.', en: 'Store data on a memory card.' },
-  { cat: 'modules', name: 'Keypad 4x4', az: 'Membran klaviatura.', en: 'Membrane keypad.' },
-  { cat: 'modules', name: 'Joystick Module', az: 'İki oxlu joystick.', en: 'Two-axis joystick.' },
-  { cat: 'modules', name: 'Buzzer', az: 'Aktiv / passiv səs siqnalı.', en: 'Active / passive buzzer.' },
-
-  // Qidalanma
-  { cat: 'power', name: '18650 Li-ion Battery', az: 'Yenidən doldurulan 3.7V batareya.', en: 'Rechargeable 3.7 V battery.' },
-  { cat: 'power', name: 'LiPo 2S / 3S Battery', az: 'Yarış robotları üçün yüngül və güclü batareya.', en: 'Light, powerful battery for competition robots.' },
-  { cat: 'power', name: 'Battery Holder', az: '18650 və AA batareya yuvaları.', en: '18650 and AA battery holders.' },
-  { cat: 'power', name: 'LM2596 Step-Down', az: 'Gərginliyi azaldan çevirici.', en: 'Step-down voltage converter.' },
-  { cat: 'power', name: 'MT3608 Step-Up', az: 'Gərginliyi artıran çevirici.', en: 'Step-up voltage converter.' },
-  { cat: 'power', name: 'TP4056 Charger', az: 'Li-ion batareya doldurma modulu.', en: 'Li-ion battery charging module.' },
-
-  // Aksesuarlar
-  { cat: 'parts', name: 'Breadboard', az: 'Lehimsiz prototip lövhəsi (400 / 830 nöqtə).', en: 'Solderless prototyping board (400 / 830 points).' },
-  { cat: 'parts', name: 'Jumper Wires', az: 'Kişi-kişi, kişi-qadın, qadın-qadın kabellər.', en: 'Male-male, male-female, female-female wires.' },
-  { cat: 'parts', name: 'Robot Wheels', az: 'Müxtəlif ölçülü təkərlər və silikon şinlər.', en: 'Wheels and silicone tyres in various sizes.' },
-  { cat: 'parts', name: 'Caster Wheel', az: 'Robotlar üçün dayaq (kürəli) təkər.', en: 'Ball caster wheel for robots.' },
-  { cat: 'parts', name: 'Robot Chassis', az: '2WD / 4WD akril və metal şassilər.', en: '2WD / 4WD acrylic and metal chassis.' },
-  { cat: 'parts', name: 'LED & Resistor Set', az: 'Rəngli LED-lər və rezistorlar dəsti.', en: 'Set of coloured LEDs and resistors.' },
-  { cat: 'parts', name: 'Soldering Kit', az: 'Lehim aparatı və aksesuarları.', en: 'Soldering iron and accessories.' },
-  { cat: 'parts', name: 'Digital Multimeter', az: 'Gərginlik, cərəyan və müqavimət ölçən cihaz.', en: 'Measures voltage, current and resistance.' },
+  // Alətlər
+  { cat: 'tools', img: 'p47', name: 'Soldering Station', az: 'Rəqəmsal ekranlı lehim stansiyası.', en: 'Soldering station with digital display.' },
+  { cat: 'tools', img: 'p48', name: 'Adjustable Temperature Soldering Iron 60W', az: 'Temperaturu tənzimlənən lehim aparatı.', en: 'Soldering iron with adjustable temperature.' },
+  { cat: 'tools', img: 'p49', name: 'Precision Screwdriver Set', az: 'Maqnitli uclu dəqiq vint açan dəsti.', en: 'Precision screwdriver set with magnetic bits.' },
+  { cat: 'tools', img: 'p50', name: 'UNI-T UT33D+ Digital Multimeter', az: 'Rəqəmsal multimetr.', en: 'Digital multimeter.' },
 ];
