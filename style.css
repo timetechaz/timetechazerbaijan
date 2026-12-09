@@ -318,3 +318,8 @@ section[id] { scroll-margin-top: 72px; }
 .tm-bio { color: var(--text); }
 .tm-motto { text-align: center; font-style: italic; font-weight: 600; color: var(--green-dark); font-size: 1.05rem; }
 @media (max-width: 640px) { .tm-photo { width: 60px; height: 60px; } }
+.m-now { font-size: .85rem; color: var(--text); background: rgba(76,175,42,.1); border-radius: 8px; padding: .35rem .6rem; margin: .4rem 0; }
+.m-now b { color: var(--green-dark); }
+.tm-now { display: flex; flex-wrap: wrap; gap: .3rem .6rem; align-items: baseline; background: rgba(76,175,42,.1); border: 1px solid rgba(76,175,42,.3); border-radius: 10px; padding: .7rem 1rem; }
+.tm-now span { font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--green-dark); }
+.tm-now b { color: var(--text); }

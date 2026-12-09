@@ -1,5 +1,6 @@
 // Komanda üzvləri. Siyahı boş olanda "Komanda" bölməsi saytda görünmür.
 // photo: img/team/ içindəki portret. role/spec: vəzifə və ixtisas. tags: bacarıqlar.
+// now: hazırda işlədiyi yer.
 // az / en: qısa təqdimat. motto: şəxsi şüar. tt: TimeTech-dəki rolu.
 // sections: "Ətraflı" pəncərəsindəki bölmələr. Bölmə açarları script.js-dəki TEAM_SECTIONS-dədir.
 // Bənd sadə mətn ola bilər (hər iki dildə eyni) və ya [az, en] cütü.
@@ -13,6 +14,7 @@ const TEAM = [
     tags: ['Robotics', 'Electronics', 'Hardware', 'Embedded Systems', 'Project Management'],
     az: 'Elektronika və robototexnika sahəsində praktiki mühəndislik təcrübəsini layihə idarəetməsi ilə birləşdirərək ideyadan prototipə, prototipdən isə real işlək texnologiyaya qədər inkişaf prosesini idarə edir.',
     en: 'Combines hands-on engineering experience in electronics and robotics with project management, leading development from idea to prototype and from prototype to real, working technology.',
+    now: 'Asterias Training and Development Center — Project Manager',
     motto: ['İdeyadan işlək texnologiyaya', 'From idea to working technology'],
     tt: [
       'Robototexnika, elektronika, hardware və embedded sistemlər üzrə layihələrin texniki inkişafını, prototipləşdirmə, test, yarış hazırlığı və komanda koordinasiyası proseslərini idarə edir.',
@@ -24,7 +26,7 @@ const TEAM = [
         ['AzTU — Elektrik Nəqliyyatı — 2024–2026', 'AzTU — Electric Transport — 2024–2026'],
       ] },
       { k: 'exp', items: [
-        'Asterias Training and Development Center — Technology Project Manager',
+        'Asterias Training and Development Center — Project Manager',
         ['TimeTech Azerbaijan — Project Manager / Layihə rəhbəri', 'TimeTech Azerbaijan — Project Manager'],
         'Train Brain Center — Head Robotics Mentor',
         ['SUMAKS Technologies — Elektronika mühəndisi', 'SUMAKS Technologies — Electronics Engineer'],
@@ -51,6 +53,7 @@ const TEAM = [
     role: 'Hardware Design Engineer',
     spec: 'Electronics · Embedded Systems · IoT',
     tags: ['PCB Design', 'Embedded Systems', 'IoT', 'Arduino & STM32', 'Hardware Design'],
+    now: 'Avicom',
     az: 'Elektronika, Hardware Design, PCB Design, Embedded Systems, IoT və Smart Controller texnologiyaları üzrə ixtisaslaşmış mühəndis.',
     en: 'Engineer specialised in electronics, hardware design, PCB design, embedded systems, IoT and smart controller technologies.',
     tt: [
@@ -153,6 +156,7 @@ const TEAM = [
         ['Gənclər və İdman Nazirliyinin layihəsi', 'Project of the Ministry of Youth and Sports'],
         'Young Climate Championships 2',
         'Baku Water Week 2024',
+        'IMechE ADNSU MasterClass',
         ['CanSat Azərbaycan', 'CanSat Azerbaijan'],
       ] },
     ],

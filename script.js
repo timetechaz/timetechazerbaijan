@@ -74,6 +74,7 @@ function renderTeam() {
       <h3>${esc(m.name)}</h3>
       <p class="m-role">${esc(m.role || '')}</p>
       ${m.spec ? `<p class="m-spec">${esc(m.spec)}</p>` : ''}
+      ${m.now ? `<p class="m-now">${l === 'en' ? 'Currently at' : 'Hazırda'}: <b>${esc(pick(m.now))}</b></p>` : ''}
       ${m[l] ? `<p class="m-bio">${esc(m[l])}</p>` : ''}
       ${m.tags ? `<ul class="m-tags">${m.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
       ${m.sections ? `<button type="button" class="btn btn-ghost btn-small m-more" data-i="${i}">${l === 'en' ? 'More' : 'Ətraflı'}</button>` : ''}
@@ -82,8 +83,8 @@ function renderTeam() {
 }
 // Üzv haqqında ətraflı pəncərə (mətn)
 const TEAM_SECTIONS = {
-  az: { edu: 'Təhsil', exp: 'Peşəkar təcrübə', cert: 'Təlimlər & sertifikatlar', comp: 'Yarış & mentorluq', focus: 'Texniki fokus', spec: 'Təcrübə & ixtisaslaşma', pub: 'Nəşr', eduDev: 'Təhsil & inkişaf', dev: 'Peşəkar inkişaf', mentor: 'Mentorluq & texniki fəaliyyət', tt: 'TimeTech-də', contact: 'Komanda ilə əlaqə' },
-  en: { edu: 'Education', exp: 'Professional experience', cert: 'Training & certificates', comp: 'Competitions & mentoring', focus: 'Technical focus', spec: 'Experience & specialisation', pub: 'Publication', eduDev: 'Education & development', dev: 'Professional development', mentor: 'Mentoring & technical activity', tt: 'At TimeTech', contact: 'Contact the team' },
+  az: { edu: 'Təhsil', exp: 'Peşəkar təcrübə', cert: 'Təlimlər & sertifikatlar', comp: 'Yarış & mentorluq', focus: 'Texniki fokus', spec: 'Təcrübə & ixtisaslaşma', pub: 'Nəşr', eduDev: 'Təhsil & inkişaf', dev: 'Peşəkar inkişaf', mentor: 'Mentorluq & texniki fəaliyyət', tt: 'TimeTech-də', now: 'Hazırda işlədiyi yer', contact: 'Komanda ilə əlaqə' },
+  en: { edu: 'Education', exp: 'Professional experience', cert: 'Training & certificates', comp: 'Competitions & mentoring', focus: 'Technical focus', spec: 'Experience & specialisation', pub: 'Publication', eduDev: 'Education & development', dev: 'Professional development', mentor: 'Mentoring & technical activity', tt: 'At TimeTech', now: 'Currently works at', contact: 'Contact the team' },
 };
 const CHIP_SECTIONS = ['focus', 'spec'];
 const tmodal = document.getElementById('tmodal');
@@ -101,6 +102,7 @@ function fillMember(i) {
     return `<div class="cm-row"><h4>${L[sec.k] || sec.k}</h4><ul class="${cls}">${items}</ul></div>`;
   }).join('');
   tmodal.querySelector('.cm-body').innerHTML =
+    (m.now ? `<div class="tm-now"><span>${L.now}</span><b>${esc(pick(m.now))}</b></div>` : '') +
     (m[lang] ? `<p class="tm-bio">${esc(m[lang])}</p>` : '') + rows +
     (m.tt ? `<div class="cm-row cm-result"><h4>${L.tt}</h4><p>${esc(pick(m.tt))}</p></div>` : '') +
     (m.motto ? `<p class="tm-motto">“${esc(pick(m.motto))}”</p>` : '');
