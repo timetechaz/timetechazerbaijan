@@ -24,13 +24,13 @@ a { color: var(--green-dark); text-decoration: none; }
 .wm-time { color: #5cb82e; }
 .nav-left { display: flex; align-items: center; gap: 1rem; }
 .lang { display: inline-flex; border: 2px solid var(--green); border-radius: 999px; overflow: hidden; }
-.lang button { background: transparent; border: 0; padding: .3rem .75rem; font: inherit; font-size: .85rem; font-weight: 700; color: var(--green-dark); cursor: pointer; }
+.lang button { background: transparent; border: 0; padding: .3rem .75rem; min-height: 36px; min-width: 40px; font: inherit; font-size: .85rem; font-weight: 700; color: var(--green-dark); cursor: pointer; }
 .lang button[aria-pressed="true"] { background: var(--green); color: #fff; }
 .footer-slogan { font-weight: 600; color: var(--green-dark); margin-bottom: .4rem; }
 .links { display: flex; gap: 1.6rem; align-items: center; }
 .links a { color: var(--text); font-weight: 500; }
 .links a:hover { color: var(--green); }
-.menu-btn { display: none; background: none; border: 0; color: var(--text); font-size: 1.6rem; cursor: pointer; }
+.menu-btn { display: none; background: none; border: 0; color: var(--text); font-size: 1.6rem; cursor: pointer; min-width: 44px; min-height: 44px; }
 
 .btn { display: inline-block; padding: .8rem 1.6rem; border-radius: 999px; background: linear-gradient(135deg, var(--green), var(--lime)); color: #fff !important; font-weight: 600; border: 0; cursor: pointer; font: inherit; font-weight: 600; transition: transform .2s, box-shadow .2s; }
 .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(76,175,42,.35); }
@@ -323,3 +323,13 @@ section[id] { scroll-margin-top: 72px; }
 .tm-now { display: flex; flex-wrap: wrap; gap: .3rem .6rem; align-items: baseline; background: rgba(76,175,42,.1); border: 1px solid rgba(76,175,42,.3); border-radius: 10px; padding: .7rem 1rem; }
 .tm-now span { font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--green-dark); }
 .tm-now b { color: var(--text); }
+
+/* Əlaqə: iki göndərmə yolu, toxunma sahələri */
+.form-btns { display: flex; flex-wrap: wrap; gap: .6rem; }
+.form-btns .btn { flex: 1 1 200px; text-align: center; }
+.contact a { display: inline-block; padding: .35rem 0; }
+/* Üzən WhatsApp düyməsi */
+.wa-float { position: fixed; right: 18px; bottom: 18px; z-index: 40; width: 56px; height: 56px; border-radius: 50%; background: #25d366; display: grid; place-items: center; box-shadow: 0 6px 20px rgba(0,0,0,.25); transition: transform .2s; }
+.wa-float:hover { transform: scale(1.08); }
+body:has(.cmodal:not([hidden])) .wa-float { display: none; }
+@media (max-width: 640px) { .wa-float { right: 14px; bottom: 14px; width: 52px; height: 52px; } }

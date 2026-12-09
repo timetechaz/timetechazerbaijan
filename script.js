@@ -290,13 +290,18 @@ const EN = {
   'tr.apply': 'Apply',
   'tr.more': 'Details',
   'form.t7': 'Trainings',
+  'form.sendWa': 'Send via WhatsApp',
+  'form.sendMail': 'Send by email',
+  'tag.model': 'Modelling', 'tag.print': '3D printing', 'tag.smart': 'Smart systems',
+  'tag.schem': 'Circuit design', 'tag.meas': 'Measurement', 'tag.solder': 'Soldering',
+  'tag.elec': 'Electronics', 'tag.sens': 'Sensors',
 
   'footer.slogan': 'The brand that turns time into technology',
   'footer.rights': 'All rights reserved.',
 };
 const META = {
-  az: { title: 'TimeTech Azerbaijan — Zamanı Texnologiyaya çevirən brend', thanks: 'Təşəkkürlər! E-poçt proqramınız açılır.', subject: 'Saytdan müraciət' },
-  en: { title: 'TimeTech Azerbaijan — The brand that turns time into technology', thanks: 'Thank you! Your email app is opening.', subject: 'Website enquiry' },
+  az: { title: 'TimeTech Azerbaijan — Zamanı Texnologiyaya çevirən brend', thanks: 'Təşəkkürlər! Mesajınız açılır — göndərməyi təsdiqləyin.', subject: 'Saytdan müraciət' },
+  en: { title: 'TimeTech Azerbaijan — The brand that turns time into technology', thanks: 'Thank you! Your message is opening — just press send.', subject: 'Website enquiry' },
 };
 
 const i18nEls = document.querySelectorAll('[data-i18n]');
@@ -348,7 +353,13 @@ document.querySelectorAll('.section .container, .dir, .value, .svc, .tag, .steps
 document.getElementById('contact-form').addEventListener('submit', e => {
   e.preventDefault();
   const f = new FormData(e.target);
+  const via = e.submitter && e.submitter.dataset.via === 'mail' ? 'mail' : 'wa';
+  const subject = META[lang].subject + ': ' + f.get('topic');
   const body = `${f.get('message')}\n\n— ${f.get('name')} (${f.get('email')})`;
-  window.location.href = `mailto:timetech.az@gmail.com?subject=${encodeURIComponent(META[lang].subject + ': ' + f.get('topic'))}&body=${encodeURIComponent(body)}`;
+  if (via === 'mail') {
+    window.location.href = `mailto:timetech.az@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  } else {
+    window.open(`https://wa.me/${WA}?text=${encodeURIComponent(subject + '\n\n' + body)}`, '_blank', 'noopener');
+  }
   e.target.querySelector('.form-note').textContent = META[lang].thanks;
 });
