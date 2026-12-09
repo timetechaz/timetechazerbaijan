@@ -10,7 +10,9 @@ links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links
 // İl
 document.getElementById('year').textContent = new Date().getFullYear();
 
-// ---------- Mağaza ----------
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+// ---------- Komponentlər (mağaza) ----------
 const WA = '994503733305';
 const UI = {
   az: { all: 'Hamısı', more: 'Daha çox göstər', ask: 'Qiymət üçün yazın', order: 'Sifariş et', msg: 'Salam! Bu məhsulla maraqlanıram: ' },
@@ -19,7 +21,6 @@ const UI = {
 let shopCat = 'all';
 let shopAll = false;
 const SHOP_LIMIT = 12;
-const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 function renderShop() {
   const box = document.getElementById('products');
   if (!box || typeof PRODUCTS === 'undefined') return;
@@ -58,60 +59,121 @@ document.querySelector('.filters').addEventListener('click', e => {
 });
 document.getElementById('shop-search').addEventListener('input', renderShop);
 
+// ---------- Komanda ----------
+function renderTeam() {
+  const box = document.getElementById('team');
+  const has = typeof TEAM !== 'undefined' && TEAM.length > 0;
+  document.getElementById('komanda').hidden = !has;
+  document.querySelector('.nav-team').hidden = !has;
+  if (!has) return;
+  const l = typeof lang === 'string' ? lang : 'az';
+  box.innerHTML = TEAM.map(m => {
+    const initials = m.name.split(' ').map(w => w[0]).join('').slice(0, 2);
+    const bio = l === 'en' ? m.bioEn : m.bioAz;
+    return `<article class="member">
+      <div class="m-photo">${m.photo ? `<img src="img/team/${esc(m.photo)}" alt="${esc(m.name)}" loading="lazy">` : `<span>${esc(initials)}</span>`}</div>
+      <h3>${esc(m.name)}</h3>
+      <p class="m-role">${esc(m[l] || m.az || '')}</p>
+      ${bio ? `<p class="m-bio">${esc(bio)}</p>` : ''}
+    </article>`;
+  }).join('');
+}
+
 // ---------- Dil seçimi (AZ / EN) ----------
 // Azərbaycan mətni HTML-in özündədir; ingilis tərcümələri buradadır.
 const EN = {
-  'nav.about': 'About',
+  'nav.story': 'Our story',
   'nav.services': 'Services',
+  'nav.process': 'Process',
+  'nav.team': 'Team',
   'nav.competitions': 'Competitions',
-  'nav.shop': 'Shop',
+  'nav.shop': 'Components',
   'nav.contact': 'Contact',
-  'hero.eyebrow': 'Robotics · Azerbaijan',
-  'hero.slogan': 'The brand that turns time into <span>technology</span>',
-  'hero.lead': 'We build custom robots, support international projects and prepare teams for global robotics competitions. Robot kits, control boards, sensors and motors — we have it all.',
-  'hero.order': 'Place an order',
-  'hero.products': 'View products',
-  'about.title': 'About us',
-  'about.p1': 'TimeTech Azerbaijan is a team specialised in robotics. We build robots to order and provide technical support to teams taking part in international projects.',
-  'about.p2': 'Our goal is to grow robotics in Azerbaijan, prepare young engineers for global competitions and make every component they need easy to get.',
-  'hl.1t': 'Custom robots', 'hl.1d': 'From idea to finished robot',
-  'hl.2t': 'International projects', 'hl.2d': 'Technical support and advice',
-  'hl.3t': 'Global competitions', 'hl.3d': 'Preparation and participation',
-  'hl.4t': 'Kits and parts', 'hl.4d': 'Boards, sensors, motors',
-  'svc.title': 'Our services',
-  'svc.1t': 'Custom robot building', 'svc.1d': 'Design, assembly and programming of a robot that fits your needs — for education, competitions or industry.',
-  'svc.2t': 'International project support', 'svc.2d': 'Engineering, components and advice for teams working on international projects.',
-  'svc.3t': 'Competition preparation', 'svc.3d': 'Building and testing team robots and planning the competition strategy.',
-  'svc.4t': 'Programming', 'svc.4d': 'Microcontroller programming, sensor calibration and control algorithms.',
-  'comp.title': 'We take part in global competitions',
-  'comp.sub': 'We build robots and compete together with teams in the following categories.',
-  'comp.sumo': 'Compact, powerful robots that push the opponent out of the ring',
-  'comp.line': 'Robots that follow the line at maximum speed',
-  'comp.soccer': 'Teams of robots playing football',
-  'comp.sat': 'Scientists of Tomorrow', 'comp.satd': 'Project competition for young inventors',
-  'comp.other': 'Other global competitions', 'comp.otherd': 'International robotics olympiads and championships',
-  'shop.title': 'Robot kits and components',
-  'shop.sub': 'Want to build your robot yourself? We have everything you need.',
-  'shop.1t': 'Robot kits', 'shop.1d': 'Complete kits for Mini Sumo, Line Follower and other robots — ready to assemble.',
-  'shop.2t': 'Control boards', 'shop.2d': 'Microcontrollers and control boards — the "brain" of your robot.',
-  'shop.3t': 'Sensors', 'shop.3d': 'Line, distance, light, bump and other sensors.',
-  'shop.4t': 'Motors', 'shop.4d': 'DC, servo and geared motors, drivers and wheels.',
-  'shop.price': 'Ask for a price',
+
+  'hero.eyebrow': 'Local engineering. Real technology.',
+  'hero.slogan': 'We turn time into <span>technology</span>.',
+  'hero.lead': 'TimeTech Azerbaijan is an engineering brand that turns ideas into real technology. We bring together design, prototyping, programming, assembly and testing across robotics, electronics, embedded systems, PCB and IoT.',
+  'hero.cta': 'Discuss your project',
+  'hero.cta2': 'View services',
+
+  'story.kicker': 'Our story',
+  'story.title': 'Technology starts with an idea.',
+  'story.p1': 'But an idea gains its real value only when it becomes a working system.',
+  'story.p2': 'TimeTech Azerbaijan is built on this approach: research the idea, prepare the technical solution, design its electronics and mechanics, program it, put it together and test it in real conditions.',
+  'story.p3': 'To us, a robot is not just a moving mechanism. It is mechanics, electronics, software and engineering thinking combined into one system. The same principle applies to PCBs, embedded systems, IoT projects and custom technology prototypes.',
+  'story.p4': 'TimeTech Azerbaijan does not settle for taking technology as a finished product. We focus on understanding how it works, showing how it is built and creating new solutions that fit the need.',
+  'story.p5': 'Growing local engineering capability, turning ideas into prototypes and prototypes into working technology — this is the core of the TimeTech story.',
+  'story.manifest': 'TIME TECH — WE TURN TIME INTO TECHNOLOGY.',
+
+  'mv.mission': 'Mission',
+  'mv.missionText': 'To turn engineering and technology into accessible, applicable solutions that deliver real results — taking ideas from design to a working prototype.',
+  'mv.vision': 'Vision',
+  'mv.visionText': 'To be recognised as one of the reliable, creative and engineering-driven technology brands in robotics, electronics and embedded technologies in Azerbaijan.',
+  'values.title': 'Our core values',
+  'values.1t': 'Engineering precision', 'values.1d': 'Measure, calculate, verify and improve.',
+  'values.2t': 'Practical results', 'values.2d': 'Not just ideas — working prototypes and systems.',
+  'values.3t': 'Creativity', 'values.3d': 'Finding different technical approaches to problems.',
+  'values.4t': 'Learning and growth', 'values.4d': 'Exploring and applying new technologies.',
+  'values.5t': 'Quality', 'values.5d': 'Care in assembly, integration and testing.',
+  'values.6t': 'Local production mindset', 'values.6d': 'Building technical solutions with local capability where possible.',
+
+  'dir.kicker': 'Directions',
+  'dir.title': 'From idea to working system',
+  'dir.1': 'Building electronics and electronic systems.',
+  'dir.2': 'Designing, assembling, programming and testing robots.',
+  'dir.3': 'Microcontroller-based control and embedded systems.',
+  'dir.4': 'Connecting devices and sensors over networks.',
+  'dir.5': 'Designing and prototyping electronic boards.',
+  'dir.6': 'Mechanical parts and enclosures designed in CAD.',
+  'svc.1t': 'Robotics and mechatronics',
+  'svc.1a': 'Mini Sumo robots', 'svc.1b': 'Line Follower robots', 'svc.1c': 'RoboSoccer robots',
+  'svc.1d': 'Custom mobile robots', 'svc.1e': 'Autonomous and IoT-based robot systems', 'svc.1f': 'Custom robot prototypes',
+  'svc.2t': 'Electronics and embedded systems',
+  'svc.2a': 'Circuit design and prototyping', 'svc.2b': 'PCB design and board manufacturing',
+  'svc.2c': 'Microcontroller-based control systems', 'svc.2d': 'Sensor, motor and actuator integration',
+  'svc.2e': 'Projects on Arduino, ESP32 and STM32 ecosystems',
+  'svc.3t': 'Mechanical design and integration',
+  'svc.3a': '3D CAD modelling and mechanical part design', 'svc.3b': 'Enclosure and structural prototypes',
+  'svc.3c': 'Electronics–mechanics integration', 'svc.3d': 'Assembly, tuning and functional testing',
+
+  'proc.kicker': 'Process',
+  'proc.title': 'We don’t just assemble — we design, build the electronics, program and test.',
+  'proc.1': 'Understanding the need', 'proc.2': 'Concept and technical solution', 'proc.3': 'CAD / electronics design',
+  'proc.4': 'Prototyping', 'proc.5': 'Programming', 'proc.6': 'Assembly and integration', 'proc.7': 'Testing and improvement',
+
+  'team.kicker': 'Our team',
+  'team.title': 'The engineers behind the projects',
+
+  'comp.kicker': 'Competitions',
+  'comp.title': 'Don’t search for a robot. Have your own built.',
+  'comp.sub': 'Want to compete in robotics? Contact us to learn about our team’s preparation and project capabilities.',
+  'comp.sumo': 'Power, balance and control — compact robots for the ring.',
+  'comp.line': 'Line-following robots balancing sensors, PID and speed.',
+  'comp.soccer': 'Robot football that demands agility and control.',
+  'comp.sat': 'Scientists of Tomorrow', 'comp.satd': 'Project competition for young engineers.',
+  'comp.other': 'International competitions', 'comp.otherd': 'Global competitions and international projects.',
+
+  'shop.kicker': 'Components',
+  'shop.title': 'Components for your project',
+  'shop.sub': 'Building your own project? Microcontrollers, sensors, motors, IoT modules and tools.',
   'shop.search': 'Search products...',
   'shop.empty': 'Nothing found. Write to us — we can order it for you.',
   'shop.note': 'Contact us on WhatsApp or by phone for stock and wholesale prices.',
-  'contact.title': 'Contact',
-  'contact.text': 'Write to us to order a robot, prepare for a competition or buy components — we will get back to you as soon as possible.',
+
+  'contact.kicker': 'Contact',
+  'contact.title': 'Have a robot or electronics project?',
+  'contact.text': 'Let’s turn the idea into a working system together. Get in touch with TimeTech Azerbaijan.',
   'contact.city': 'Baku, Azerbaijan',
   'form.name': 'Full name', 'form.email': 'Email', 'form.topic': 'Topic', 'form.msg': 'Message', 'form.send': 'Send',
-  'form.t1': 'Robot order', 'form.t2': 'Competition preparation', 'form.t3': 'Buy a kit / components',
-  'form.t4': 'International project', 'form.t5': 'Other',
-  'footer.slogan': 'The brand that turns time into technology',
+  'form.t1': 'Robot project', 'form.t2': 'Electronics / PCB', 'form.t3': 'IoT / embedded system',
+  'form.t4': 'Competition preparation', 'form.t5': 'Buy components', 'form.t6': 'Other',
+
+  'footer.slogan': 'We turn time into technology.',
   'footer.rights': 'All rights reserved.',
 };
 const META = {
-  az: { title: 'TimeTech Azerbaijan — Zamanı Texnologiyaya çevirən brend', thanks: 'Təşəkkürlər! E-poçt proqramınız açılır.', subject: 'Saytdan müraciət' },
-  en: { title: 'TimeTech Azerbaijan — The brand that turns time into technology', thanks: 'Thank you! Your email app is opening.', subject: 'Website enquiry' },
+  az: { title: 'TimeTech Azerbaijan — Zamanı texnologiyaya çeviririk', thanks: 'Təşəkkürlər! E-poçt proqramınız açılır.', subject: 'Saytdan müraciət' },
+  en: { title: 'TimeTech Azerbaijan — We turn time into technology', thanks: 'Thank you! Your email app is opening.', subject: 'Website enquiry' },
 };
 
 const i18nEls = document.querySelectorAll('[data-i18n]');
@@ -131,6 +193,7 @@ function setLang(l) {
     el.placeholder = lang === 'en' ? EN[el.dataset.i18nPh] : el.dataset.azPh;
   });
   renderShop();
+  renderTeam();
   document.documentElement.lang = lang;
   document.title = META[lang].title;
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
@@ -150,8 +213,8 @@ const io = new IntersectionObserver(entries => {
     e.target.classList.add('visible');
     io.unobserve(e.target);
   });
-}, { threshold: 0.15 });
-document.querySelectorAll('.section .container, .card, .tag').forEach(el => {
+}, { threshold: 0.12 });
+document.querySelectorAll('.section .container, .dir, .value, .svc, .tag, .steps li').forEach(el => {
   el.classList.add('reveal');
   io.observe(el);
 });

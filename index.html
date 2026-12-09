@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TimeTech Azerbaijan — Zamanı Texnologiyaya çevirən brend</title>
-  <meta name="description" content="TimeTech Azerbaijan — sifarişlə robot hazırlanması, beynəlxalq layihələrə dəstək, robot yarışlarına hazırlıq, robot kitləri və komponentlər.">
-  <link rel="icon" href="img/logo-icon.svg?v=202612090705" type="image/svg+xml">
+  <title>TimeTech Azerbaijan — Zamanı texnologiyaya çeviririk</title>
+  <meta name="description" content="TimeTech Azerbaijan — robototexnika, elektronika, embedded sistemlər, IoT, PCB və 3D dizayn üzrə mühəndislik brendi. İdeyadan işlək sistemə.">
+  <link rel="icon" href="img/logo-icon.svg?v=202612090715" type="image/svg+xml">
   <link rel="icon" href="img/icon.png" type="image/png">
   <link rel="apple-touch-icon" href="img/icon.png">
-  <link rel="stylesheet" href="style.css?v=202612090705">
+  <link rel="stylesheet" href="style.css?v=202612090715">
 </head>
 <body>
   <header class="nav">
     <div class="container nav-inner">
       <div class="nav-left">
-        <a href="#" class="logo" aria-label="TimeTech"><img src="img/logo-icon.svg?v=202612090705" alt="" width="46" height="46"><span class="wordmark"><span class="wm-time">Time</span>Tech</span></a>
+        <a href="#" class="logo" aria-label="TimeTech"><img src="img/logo-icon.svg?v=202612090715" alt="" width="46" height="46"><span class="wordmark"><span class="wm-time">Time</span>Tech</span></a>
         <div class="lang" role="group" aria-label="Dil / Language">
           <button type="button" data-lang="az" aria-pressed="true">AZ</button>
           <button type="button" data-lang="en" aria-pressed="false">EN</button>
@@ -22,77 +22,179 @@
       </div>
       <button class="menu-btn" aria-label="Menyu" aria-expanded="false">☰</button>
       <nav class="links">
-        <a href="#haqqimizda" data-i18n="nav.about">Haqqımızda</a>
+        <a href="#hekaye" data-i18n="nav.story">Hekayəmiz</a>
         <a href="#xidmetler" data-i18n="nav.services">Xidmətlər</a>
+        <a href="#proses" data-i18n="nav.process">Proses</a>
+        <a href="#komanda" data-i18n="nav.team" class="nav-team" hidden>Komanda</a>
         <a href="#yarislar" data-i18n="nav.competitions">Yarışlar</a>
-        <a href="#magaza" data-i18n="nav.shop">Mağaza</a>
+        <a href="#magaza" data-i18n="nav.shop">Komponentlər</a>
         <a href="#elaqe" class="btn btn-small" data-i18n="nav.contact">Əlaqə</a>
       </nav>
     </div>
   </header>
 
   <main>
+    <!-- Giriş -->
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <p class="eyebrow" data-i18n="hero.eyebrow">Robototexnika · Azərbaycan</p>
-          <h1 data-i18n="hero.slogan">Zamanı <span>Texnologiyaya</span> çevirən brend</h1>
-          <p class="lead" data-i18n="hero.lead">Sifarişlə robot hazırlayırıq, beynəlxalq layihələrə dəstək veririk və komandaları qlobal robot yarışlarına hazırlayırıq. Robot kitləri, idarəetmə lövhələri, sensorlar və mühərriklər — hamısı bizdə.</p>
+          <p class="eyebrow" data-i18n="hero.eyebrow">Yerli mühəndislik. Real texnologiya.</p>
+          <h1 data-i18n="hero.slogan">Zamanı <span>texnologiyaya</span> çeviririk.</h1>
+          <p class="lead" data-i18n="hero.lead">TimeTech Azerbaijan ideyaları real texnologiyaya çevirən mühəndislik brendidir. Robototexnika, elektronika, embedded sistemlər, PCB və IoT istiqamətlərində dizayn, prototipləmə, proqramlaşdırma, yığım və test proseslərini birləşdiririk.</p>
           <div class="hero-actions">
-            <a href="#elaqe" class="btn" data-i18n="hero.order">Sifariş ver</a>
-            <a href="#magaza" class="btn btn-ghost" data-i18n="hero.products">Məhsullara bax</a>
+            <a href="#elaqe" class="btn" data-i18n="hero.cta">Layihəni müzakirə et</a>
+            <a href="#xidmetler" class="btn btn-ghost" data-i18n="hero.cta2">Xidmətlərə bax</a>
           </div>
+          <ul class="bio">
+            <li>Robotics</li><li>Electronics</li><li>Embedded Systems</li><li>IoT</li><li>PCB Design</li><li>3D CAD</li><li>Prototyping</li>
+          </ul>
         </div>
-        <div class="hero-art"><img src="img/logo-icon.svg?v=202612090705" alt="" aria-hidden="true"></div>
+        <div class="hero-art"><img src="img/logo-icon.svg?v=202612090715" alt="" aria-hidden="true"></div>
       </div>
     </section>
 
-    <section id="haqqimizda" class="section">
-      <div class="container two-col">
+    <!-- Brend hekayəsi -->
+    <section id="hekaye" class="section">
+      <div class="container story">
         <div>
-          <h2 data-i18n="about.title">Haqqımızda</h2>
-          <p data-i18n="about.p1">TimeTech Azerbaijan — robototexnika sahəsində ixtisaslaşmış komandadır. Fərdi sifarişlə robotlar hazırlayır, beynəlxalq layihələrdə iştirak edən komandalara texniki dəstək veririk.</p>
-          <p data-i18n="about.p2">Məqsədimiz Azərbaycanda robototexnikanı inkişaf etdirmək, gənc mühəndisləri qlobal yarışlara hazırlamaq və lazım olan hər bir komponenti əlçatan etməkdir.</p>
+          <p class="kicker" data-i18n="story.kicker">Hekayəmiz</p>
+          <h2 data-i18n="story.title">Texnologiya ideya ilə başlayır.</h2>
+          <p class="story-lead" data-i18n="story.p1">Ancaq ideyanın real dəyəri onun işlək sistemə çevrildiyi anda yaranır.</p>
         </div>
-        <ul class="highlights">
-          <li><span>🤖</span><div><strong data-i18n="hl.1t">Sifarişlə robot</strong><small data-i18n="hl.1d">İdeyadan hazır robota qədər</small></div></li>
-          <li><span>🌍</span><div><strong data-i18n="hl.2t">Beynəlxalq layihələr</strong><small data-i18n="hl.2d">Texniki dəstək və məsləhət</small></div></li>
-          <li><span>🏆</span><div><strong data-i18n="hl.3t">Qlobal yarışlar</strong><small data-i18n="hl.3d">Hazırlıq və iştirak</small></div></li>
-          <li><span>🔧</span><div><strong data-i18n="hl.4t">Kitlər və hissələr</strong><small data-i18n="hl.4d">Lövhə, sensor, mühərrik</small></div></li>
-        </ul>
+        <div class="story-text">
+          <p data-i18n="story.p2">TimeTech Azerbaijan bu yanaşma üzərində qurulur: düşünülən ideyanı araşdırmaq, texniki həllini hazırlamaq, elektronikasını və mexanikasını layihələndirmək, proqramlaşdırmaq, birləşdirmək və real şəraitdə sınaqdan keçirmək.</p>
+          <p data-i18n="story.p3">Bizim üçün robot sadəcə hərəkət edən mexanizm deyil. O, mexanika, elektronika, proqram təminatı və mühəndis düşüncəsinin bir sistemdə birləşməsidir. Eyni prinsip PCB lövhələrinə, embedded sistemlərə, IoT layihələrinə və fərdi texnoloji prototiplərə də aiddir.</p>
+          <p data-i18n="story.p4">TimeTech Azerbaijan texnologiyanı hazır məhsul kimi qəbul etməklə kifayətlənmir. Biz onun necə işlədiyini anlamağa, necə qurulduğunu göstərməyə və ehtiyaca uyğun yeni həll yaratmağa fokuslanırıq.</p>
+          <p data-i18n="story.p5">Yerli mühəndislik imkanlarını inkişaf etdirmək, ideyaları prototipə, prototipləri isə işlək texnologiyaya çevirmək — TimeTech-in hekayəsinin əsas xəttidir.</p>
+        </div>
       </div>
-    </section>
-
-    <section id="xidmetler" class="section alt">
       <div class="container">
-        <h2 class="center" data-i18n="svc.title">Xidmətlərimiz</h2>
-        <div class="cards">
-          <article class="card"><div class="icon">⚙️</div><h3 data-i18n="svc.1t">Sifarişlə robot hazırlanması</h3><p data-i18n="svc.1d">Ehtiyacınıza uyğun robotun dizaynı, yığılması və proqramlaşdırılması — təhsil, yarış və ya sənaye üçün.</p></article>
-          <article class="card"><div class="icon">🌐</div><h3 data-i18n="svc.2t">Beynəlxalq layihələrə dəstək</h3><p data-i18n="svc.2d">Beynəlxalq layihələrdə iştirak edən komandalara mühəndislik, komponent və məsləhət dəstəyi.</p></article>
-          <article class="card"><div class="icon">🏁</div><h3 data-i18n="svc.3t">Yarışlara hazırlıq</h3><p data-i18n="svc.3d">Komandaların robotlarının qurulması, sınaqdan keçirilməsi və yarış strategiyasının hazırlanması.</p></article>
-          <article class="card"><div class="icon">💻</div><h3 data-i18n="svc.4t">Proqramlaşdırma</h3><p data-i18n="svc.4d">Mikrokontrollerlərin proqramlaşdırılması, sensorların kalibrlənməsi və idarəetmə alqoritmləri.</p></article>
+        <p class="manifest" data-i18n="story.manifest">TIME TECH — ZAMANI TEXNOLOGİYAYA ÇEVİRİRİK.</p>
+      </div>
+    </section>
+
+    <!-- Missiya, vizyon, dəyərlər -->
+    <section id="missiya" class="section alt">
+      <div class="container">
+        <div class="mv">
+          <article class="mv-card">
+            <p class="kicker" data-i18n="mv.mission">Missiya</p>
+            <p data-i18n="mv.missionText">Mühəndislik və texnologiyanı əlçatan, tətbiq oluna bilən və real nəticə yaradan həllərə çevirmək; ideyaların dizayndan işlək prototipə qədər inkişafını təmin etmək.</p>
+          </article>
+          <article class="mv-card">
+            <p class="kicker" data-i18n="mv.vision">Vizyon</p>
+            <p data-i18n="mv.visionText">Azərbaycanda robototexnika, elektronika və embedded texnologiyalar sahəsində etibarlı, yaradıcı və mühəndislik yönümlü texnologiya brendlərindən biri kimi tanınmaq.</p>
+          </article>
+        </div>
+        <h2 class="center" data-i18n="values.title">Əsas dəyərlərimiz</h2>
+        <div class="values">
+          <div class="value"><span class="v-num">01</span><h3 data-i18n="values.1t">Mühəndis dəqiqliyi</h3><p data-i18n="values.1d">Ölçmək, hesablamaq, yoxlamaq və təkmilləşdirmək.</p></div>
+          <div class="value"><span class="v-num">02</span><h3 data-i18n="values.2t">Praktik nəticə</h3><p data-i18n="values.2d">Yalnız ideya deyil, işlək prototip və sistem yaratmaq.</p></div>
+          <div class="value"><span class="v-num">03</span><h3 data-i18n="values.3t">Yaradıcılıq</h3><p data-i18n="values.3d">Problemlərə fərqli texniki yanaşmalar tapmaq.</p></div>
+          <div class="value"><span class="v-num">04</span><h3 data-i18n="values.4t">Öyrənmə və inkişaf</h3><p data-i18n="values.4d">Yeni texnologiyaları araşdırmaq və tətbiq etmək.</p></div>
+          <div class="value"><span class="v-num">05</span><h3 data-i18n="values.5t">Keyfiyyət</h3><p data-i18n="values.5d">Yığım, inteqrasiya və sınaq proseslərinə diqqət yetirmək.</p></div>
+          <div class="value"><span class="v-num">06</span><h3 data-i18n="values.6t">Yerli istehsal düşüncəsi</h3><p data-i18n="values.6d">Mümkün texniki həlləri yerli imkanlarla hazırlamaq.</p></div>
         </div>
       </div>
     </section>
 
+    <!-- İstiqamətlər və xidmətlər -->
+    <section id="xidmetler" class="section">
+      <div class="container">
+        <p class="kicker center-k" data-i18n="dir.kicker">İstiqamətlər</p>
+        <h2 class="center" data-i18n="dir.title">İdeyadan işlək sistemə</h2>
+        <div class="dirs">
+          <div class="dir"><span class="d-ic">⚡</span><h3>Electronics</h3><p data-i18n="dir.1">Elektronika və elektron sistemlərin hazırlanması.</p></div>
+          <div class="dir"><span class="d-ic">🤖</span><h3>Robotics</h3><p data-i18n="dir.2">Robotların dizaynı, yığılması, proqramlaşdırılması və sınağı.</p></div>
+          <div class="dir"><span class="d-ic">🧠</span><h3>Embedded Systems</h3><p data-i18n="dir.3">Mikrokontroller əsaslı idarəetmə və daxili sistemlər.</p></div>
+          <div class="dir"><span class="d-ic">📶</span><h3>IoT</h3><p data-i18n="dir.4">Cihazların və sensorların şəbəkə üzərindən əlaqələndirilməsi.</p></div>
+          <div class="dir"><span class="d-ic">🟩</span><h3>PCB Design</h3><p data-i18n="dir.5">Elektron lövhələrin layihələndirilməsi və prototiplənməsi.</p></div>
+          <div class="dir"><span class="d-ic">📐</span><h3>3D Design</h3><p data-i18n="dir.6">Mexaniki hissələrin və korpusların CAD mühitində hazırlanması.</p></div>
+        </div>
+
+        <div class="svc-groups">
+          <article class="svc">
+            <h3 data-i18n="svc.1t">Robototexnika və mexatronika</h3>
+            <ul>
+              <li data-i18n="svc.1a">Mini Sumo robotları</li>
+              <li data-i18n="svc.1b">Line Follower robotları</li>
+              <li data-i18n="svc.1c">RoboSoccer robotları</li>
+              <li data-i18n="svc.1d">Fərdi mobil robotlar</li>
+              <li data-i18n="svc.1e">Avtonom və IoT əsaslı robot sistemləri</li>
+              <li data-i18n="svc.1f">Sifarişə uyğun robot prototipləri</li>
+            </ul>
+          </article>
+          <article class="svc">
+            <h3 data-i18n="svc.2t">Elektronika və embedded sistemlər</h3>
+            <ul>
+              <li data-i18n="svc.2a">Elektron sxemlərin hazırlanması və prototiplənməsi</li>
+              <li data-i18n="svc.2b">PCB dizaynı və elektron lövhələrin hazırlanması</li>
+              <li data-i18n="svc.2c">Mikrokontroller əsaslı idarəetmə sistemləri</li>
+              <li data-i18n="svc.2d">Sensor, motor və aktuator inteqrasiyası</li>
+              <li data-i18n="svc.2e">Arduino, ESP32 və STM32 ekosistemləri üzrə layihələr</li>
+            </ul>
+          </article>
+          <article class="svc">
+            <h3 data-i18n="svc.3t">Mexaniki dizayn və inteqrasiya</h3>
+            <ul>
+              <li data-i18n="svc.3a">3D CAD modelləşdirmə və mexaniki hissələrin dizaynı</li>
+              <li data-i18n="svc.3b">Korpus və konstruksiya prototipləri</li>
+              <li data-i18n="svc.3c">Elektronika-mexanika inteqrasiyası</li>
+              <li data-i18n="svc.3d">Yığım, sazlama və funksional test</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- İş prosesi -->
+    <section id="proses" class="section alt blueprint">
+      <div class="container">
+        <p class="kicker center-k" data-i18n="proc.kicker">İş prosesi</p>
+        <h2 class="center" data-i18n="proc.title">Biz sadəcə yığmırıq — dizayn edir, elektronikasını hazırlayır, proqramlaşdırır və test edirik.</h2>
+        <ol class="steps">
+          <li><h3 data-i18n="proc.1">Tələbin anlaşılması</h3></li>
+          <li><h3 data-i18n="proc.2">Konsept və texniki həll</h3></li>
+          <li><h3 data-i18n="proc.3">CAD / elektronika dizaynı</h3></li>
+          <li><h3 data-i18n="proc.4">Prototipləmə</h3></li>
+          <li><h3 data-i18n="proc.5">Proqramlaşdırma</h3></li>
+          <li><h3 data-i18n="proc.6">Yığım və inteqrasiya</h3></li>
+          <li><h3 data-i18n="proc.7">Test və təkmilləşdirmə</h3></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Komanda (team.js boşdursa gizlidir) -->
+    <section id="komanda" class="section" hidden>
+      <div class="container">
+        <p class="kicker center-k" data-i18n="team.kicker">Komandamız</p>
+        <h2 class="center" data-i18n="team.title">Layihələrin arxasındakı mühəndislər</h2>
+        <div class="team" id="team"></div>
+      </div>
+    </section>
+
+    <!-- Yarışlar -->
     <section id="yarislar" class="section">
       <div class="container">
-        <h2 class="center" data-i18n="comp.title">Qlobal yarışlara qoşuluruq</h2>
-        <p class="center sub" data-i18n="comp.sub">Aşağıdakı kateqoriyalarda robotlar hazırlayır və komandalarla birlikdə yarışlarda iştirak edirik.</p>
+        <p class="kicker center-k" data-i18n="comp.kicker">Yarışlar</p>
+        <h2 class="center" data-i18n="comp.title">Robot axtarma. Öz robotunu hazırlat.</h2>
+        <p class="center sub" data-i18n="comp.sub">Robototexnika yarışında iştirak etmək istəyirsən? Komandamızın hazırlıq və layihə imkanları haqqında məlumat almaq üçün bizə müraciət et.</p>
         <div class="tags">
-          <div class="tag"><strong>Mini Sumo</strong><small data-i18n="comp.sumo">Rinqdə rəqibi itələyən güclü, kompakt robotlar</small></div>
-          <div class="tag"><strong>Line Follower</strong><small data-i18n="comp.line">Xətti maksimum sürətlə izləyən robotlar</small></div>
-          <div class="tag"><strong>RoboSoccer</strong><small data-i18n="comp.soccer">Futbol oynayan robot komandaları</small></div>
-          <div class="tag"><strong data-i18n="comp.sat">Sabahın Alimləri</strong><small data-i18n="comp.satd">Gənc ixtiraçılar üçün layihə yarışması</small></div>
-          <div class="tag"><strong data-i18n="comp.other">Digər qlobal yarışlar</strong><small data-i18n="comp.otherd">Beynəlxalq robot olimpiadaları və çempionatlar</small></div>
+          <div class="tag"><strong>Mini Sumo</strong><small data-i18n="comp.sumo">Güc, balans və idarəetmə — rinq üçün kompakt robotlar.</small></div>
+          <div class="tag"><strong>Line Follower</strong><small data-i18n="comp.line">Sensor, PID və sürətin balansı ilə xətt izləyən robotlar.</small></div>
+          <div class="tag"><strong>RoboSoccer</strong><small data-i18n="comp.soccer">Çeviklik və idarəetmə tələb edən robot futbolu.</small></div>
+          <div class="tag"><strong data-i18n="comp.sat">Sabahın Alimləri</strong><small data-i18n="comp.satd">Gənc mühəndislər üçün layihə yarışması.</small></div>
+          <div class="tag"><strong data-i18n="comp.other">Beynəlxalq yarışlar</strong><small data-i18n="comp.otherd">Qlobal yarışlar və beynəlxalq layihələr.</small></div>
         </div>
       </div>
     </section>
 
+    <!-- Komponentlər -->
     <section id="magaza" class="section alt">
       <div class="container">
-        <h2 class="center" data-i18n="shop.title">Robot kitləri və komponentlər</h2>
-        <p class="center sub" data-i18n="shop.sub">Robotunuzu özünüz qurmaq istəyirsiniz? Lazım olan hər şey bizdə var.</p>
+        <p class="kicker center-k" data-i18n="shop.kicker">Komponentlər</p>
+        <h2 class="center" data-i18n="shop.title">Layihən üçün komponentlər</h2>
+        <p class="center sub" data-i18n="shop.sub">Öz layihəni qurursan? Mikrokontrollerlər, sensorlar, motorlar, IoT modulları və alətlər.</p>
         <div class="shop-bar">
           <div class="filters" role="tablist"></div>
           <input type="search" id="shop-search" data-i18n-ph="shop.search" placeholder="Məhsul axtar...">
@@ -101,15 +203,16 @@
         <div class="center-btn"><button type="button" class="btn btn-ghost" id="shop-more" hidden></button></div>
         <p class="shop-empty" id="shop-empty" data-i18n="shop.empty" hidden>Heç nə tapılmadı. Bizə yazın — sifarişlə gətirə bilərik.</p>
         <p class="shop-note" data-i18n="shop.note">Stok və topdan satış qiymətləri üçün WhatsApp və ya telefonla əlaqə saxlayın.</p>
-        <div class="center-btn"><a href="#elaqe" class="btn" data-i18n="shop.price">Qiymət soruş</a></div>
       </div>
     </section>
 
+    <!-- Əlaqə -->
     <section id="elaqe" class="section">
       <div class="container two-col">
         <div>
-          <h2 data-i18n="contact.title">Əlaqə</h2>
-          <p data-i18n="contact.text">Robot sifarişi, yarışa hazırlıq və ya komponent almaq üçün bizə yazın — ən qısa zamanda geri dönəcəyik.</p>
+          <p class="kicker" data-i18n="contact.kicker">Əlaqə</p>
+          <h2 data-i18n="contact.title">Robot və ya elektronika layihən var?</h2>
+          <p data-i18n="contact.text">İdeyanı birlikdə işlək sistemə çevirək. TimeTech Azerbaijan ilə əlaqə saxla.</p>
           <ul class="contact">
             <li>📍 <span data-i18n="contact.city">Bakı, Azərbaycan</span></li>
             <li>📞 <a href="tel:+994503733305">+994 50 373 33 05</a></li>
@@ -122,11 +225,12 @@
           <label><span data-i18n="form.email">E-poçt</span><input type="email" name="email" required></label>
           <label><span data-i18n="form.topic">Mövzu</span>
             <select name="topic">
-              <option data-i18n="form.t1">Robot sifarişi</option>
-              <option data-i18n="form.t2">Yarışa hazırlıq</option>
-              <option data-i18n="form.t3">Kit / komponent almaq</option>
-              <option data-i18n="form.t4">Beynəlxalq layihə</option>
-              <option data-i18n="form.t5">Digər</option>
+              <option data-i18n="form.t1">Robot layihəsi</option>
+              <option data-i18n="form.t2">Elektronika / PCB</option>
+              <option data-i18n="form.t3">IoT / embedded sistem</option>
+              <option data-i18n="form.t4">Yarışa hazırlıq</option>
+              <option data-i18n="form.t5">Komponent almaq</option>
+              <option data-i18n="form.t6">Digər</option>
             </select>
           </label>
           <label><span data-i18n="form.msg">Mesaj</span><textarea name="message" rows="4" required></textarea></label>
@@ -139,14 +243,17 @@
 
   <footer class="footer">
     <div class="container">
-      <div class="footer-logo" aria-label="TimeTech"><img src="img/logo-icon.svg?v=202612090705" alt="" width="40" height="40"><span class="wordmark"><span class="wm-time">Time</span>Tech</span></div>
+      <div class="footer-logo" aria-label="TimeTech"><img src="img/logo-icon.svg?v=202612090715" alt="" width="40" height="40"><span class="wordmark"><span class="wm-time">Time</span>Tech</span></div>
+      <p class="footer-bio">Robotics | Electronics | Embedded Systems | IoT · PCB Design · 3D CAD · Prototyping</p>
       <a class="footer-insta" href="https://www.instagram.com/timetech.azerbaijan/" target="_blank" rel="noopener">Instagram · @timetech.azerbaijan</a>
-      <p class="footer-slogan" data-i18n="footer.slogan">Zamanı Texnologiyaya çevirən brend</p>
+      <p class="footer-slogan" data-i18n="footer.slogan">Zamanı texnologiyaya çeviririk.</p>
+      <p class="footer-tags">The future is built. · #TimeTechAzerbaijan #FutureIsBuilt</p>
       <p>© <span id="year"></span> TimeTech Azerbaijan. <span data-i18n="footer.rights">Bütün hüquqlar qorunur.</span></p>
     </div>
   </footer>
 
-  <script src="products.js?v=202612090705"></script>
-  <script src="script.js?v=202612090705"></script>
+  <script src="products.js?v=202612090715"></script>
+  <script src="team.js?v=202612090715"></script>
+  <script src="script.js?v=202612090715"></script>
 </body>
 </html>
