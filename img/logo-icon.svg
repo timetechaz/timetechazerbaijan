@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <defs>
+    <linearGradient id="tt-g" x1="30" y1="170" x2="175" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3aa935"/>
+      <stop offset="0.45" stop-color="#5cb82e"/>
+      <stop offset="0.62" stop-color="#b3c41b"/>
+      <stop offset="0.82" stop-color="#f6c500"/>
+    </linearGradient>
+  </defs>
+  <g stroke="url(#tt-g)" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 8 guşəli ulduz -->
+    <path stroke-width="5.6" stroke-linejoin="miter" d="M100 12 L125.8 37.8 L162.2 37.8 L162.2 74.2 L188 100 L162.2 125.8 L162.2 162.2 L125.8 162.2 L100 188 L74.2 162.2 L37.8 162.2 L37.8 125.8 L12 100 L37.8 74.2 L37.8 37.8 L74.2 37.8 Z"/>
+    <g stroke-width="4">
+      <!-- saat dairəsi: yuxarıdan sol tərəfdən aşağıya -->
+      <path d="M97.4 63 A37 37 0 0 0 97.4 137"/>
+      <!-- aşağı-sağ qövs və sağ çıxış -->
+      <path d="M105.3 136.6 A37 37 0 0 0 137 100 H151.5"/>
+      <!-- yuxarı-sağ qövs və çıxış -->
+      <path d="M105.3 63.4 A37 37 0 0 1 122 73.6 L132.5 62.8"/>
+      <!-- dövrə xətləri -->
+      <path d="M97.4 63 V52.6"/>
+      <path d="M97.4 137 V147.4"/>
+      <path d="M71 73.6 L61 64.6"/>
+      <path d="M71 126.4 L61 135.4"/>
+      <path d="M63 100 H48.5"/>
+      <path d="M127.3 125.5 L137.3 134.3"/>
+    </g>
+    <!-- düyünlər -->
+    <g stroke-width="3.6" fill="#fff">
+      <circle cx="97.4" cy="47.8" r="5"/>
+      <circle cx="136" cy="59.2" r="5"/>
+      <circle cx="156.3" cy="100" r="5"/>
+      <circle cx="141" cy="137.6" r="5"/>
+      <circle cx="97.4" cy="152.2" r="5"/>
+      <circle cx="57.4" cy="138.6" r="5"/>
+      <circle cx="43.7" cy="100" r="5"/>
+      <circle cx="57.4" cy="61.4" r="5"/>
+    </g>
+  </g>
+  <!-- saat əqrəbləri -->
+  <g stroke="#2f3a45" stroke-width="4" stroke-linecap="round">
+    <path d="M99.1 103.5 L81 91"/>
+    <path d="M99.1 103.5 L131.5 83.5"/>
+  </g>
+  <circle cx="99.1" cy="103.5" r="5.2" fill="#2f3a45"/>
+</svg>
