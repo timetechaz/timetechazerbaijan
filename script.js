@@ -10,6 +10,53 @@ links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links
 // İl
 document.getElementById('year').textContent = new Date().getFullYear();
 
+// ---------- Mağaza ----------
+const WA = '994503733305';
+const UI = {
+  az: { all: 'Hamısı', more: 'Daha çox göstər', order: 'Sifariş et', msg: 'Salam! Bu məhsulla maraqlanıram: ' },
+  en: { all: 'All', more: 'Show more', order: 'Order', msg: 'Hello! I am interested in this product: ' },
+};
+let shopCat = 'all';
+let shopAll = false;
+const SHOP_LIMIT = 12;
+const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function renderShop() {
+  const box = document.getElementById('products');
+  if (!box || typeof PRODUCTS === 'undefined') return;
+  const l = typeof lang === 'string' ? lang : 'az';
+  const filters = document.querySelector('.filters');
+  filters.innerHTML = [['all', { icon: '🛒', az: UI.az.all, en: UI.en.all }], ...Object.entries(CATS)]
+    .map(([k, c]) => `<button type="button" data-cat="${k}" aria-pressed="${k === shopCat}">${c.icon} ${esc(c[l])}</button>`).join('');
+  const q = (document.getElementById('shop-search').value || '').trim().toLowerCase();
+  const list = PRODUCTS.filter(p => (shopCat === 'all' || p.cat === shopCat) &&
+    (!q || (p.name + ' ' + p.az + ' ' + p.en).toLowerCase().includes(q)));
+  const shown = shopAll || q ? list : list.slice(0, SHOP_LIMIT);
+  box.innerHTML = shown.map(p => {
+    const c = CATS[p.cat];
+    const wa = `https://wa.me/${WA}?text=${encodeURIComponent(UI[l].msg + p.name)}`;
+    return `<article class="product">
+      <div class="p-icon">${c.icon}</div>
+      <span class="p-cat">${esc(c[l])}</span>
+      <h3>${esc(p.name)}</h3>
+      <p>${esc(p[l])}</p>
+      <a class="btn btn-small" href="${wa}" target="_blank" rel="noopener">${UI[l].order}</a>
+    </article>`;
+  }).join('');
+  document.getElementById('shop-empty').hidden = list.length > 0;
+  const more = document.getElementById('shop-more');
+  more.hidden = shown.length === list.length;
+  more.textContent = `${UI[l].more} (${list.length - shown.length})`;
+}
+document.getElementById('shop-more').addEventListener('click', () => { shopAll = true; renderShop(); });
+document.querySelector('.filters').addEventListener('click', e => {
+  const b = e.target.closest('button[data-cat]');
+  if (!b) return;
+  shopCat = b.dataset.cat;
+  shopAll = false;
+  renderShop();
+});
+document.getElementById('shop-search').addEventListener('input', renderShop);
+
 // ---------- Dil seçimi (AZ / EN) ----------
 // Azərbaycan mətni HTML-in özündədir; ingilis tərcümələri buradadır.
 const EN = {
@@ -49,6 +96,9 @@ const EN = {
   'shop.3t': 'Sensors', 'shop.3d': 'Line, distance, light, bump and other sensors.',
   'shop.4t': 'Motors', 'shop.4d': 'DC, servo and geared motors, drivers and wheels.',
   'shop.price': 'Ask for a price',
+  'shop.search': 'Search products...',
+  'shop.empty': 'Nothing found. Write to us — we can order it for you.',
+  'shop.note': 'Contact us on WhatsApp or by phone for prices and stock.',
   'contact.title': 'Contact',
   'contact.text': 'Write to us to order a robot, prepare for a competition or buy components — we will get back to you as soon as possible.',
   'contact.city': 'Baku, Azerbaijan',
@@ -75,6 +125,11 @@ function setLang(l) {
     const v = dict[el.dataset.i18n];
     if (v !== undefined) el.innerHTML = v;
   });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+    if (!el.dataset.azPh) el.dataset.azPh = el.placeholder;
+    el.placeholder = lang === 'en' ? EN[el.dataset.i18nPh] : el.dataset.azPh;
+  });
+  renderShop();
   document.documentElement.lang = lang;
   document.title = META[lang].title;
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));

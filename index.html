@@ -91,12 +91,14 @@
       <div class="container">
         <h2 class="center" data-i18n="shop.title">Robot kitləri və komponentlər</h2>
         <p class="center sub" data-i18n="shop.sub">Robotunuzu özünüz qurmaq istəyirsiniz? Lazım olan hər şey bizdə var.</p>
-        <div class="cards">
-          <article class="card shop"><div class="icon">📦</div><h3 data-i18n="shop.1t">Robot kitləri</h3><p data-i18n="shop.1d">Mini Sumo, Line Follower və digər robotlar üçün tam dəstlər — yığılmağa hazır.</p></article>
-          <article class="card shop"><div class="icon">🧠</div><h3 data-i18n="shop.2t">İdarəetmə lövhələri</h3><p data-i18n="shop.2d">Robotun "beyni" üçün mikrokontroller və idarəetmə lövhələri.</p></article>
-          <article class="card shop"><div class="icon">📡</div><h3 data-i18n="shop.3t">Sensorlar</h3><p data-i18n="shop.3d">Xətt, məsafə, işıq, toqquşma və digər sensorlar.</p></article>
-          <article class="card shop"><div class="icon">🔩</div><h3 data-i18n="shop.4t">Mühərriklər</h3><p data-i18n="shop.4d">DC, servo və reduktorlu mühərriklər, sürücülər və təkərlər.</p></article>
+        <div class="shop-bar">
+          <div class="filters" role="tablist"></div>
+          <input type="search" id="shop-search" data-i18n-ph="shop.search" placeholder="Məhsul axtar...">
         </div>
+        <div class="products" id="products"></div>
+        <div class="center-btn"><button type="button" class="btn btn-ghost" id="shop-more" hidden></button></div>
+        <p class="shop-empty" id="shop-empty" data-i18n="shop.empty" hidden>Heç nə tapılmadı. Bizə yazın — sifarişlə gətirə bilərik.</p>
+        <p class="shop-note" data-i18n="shop.note">Qiymət və stok barədə məlumat üçün WhatsApp və ya telefonla əlaqə saxlayın.</p>
         <div class="center-btn"><a href="#elaqe" class="btn" data-i18n="shop.price">Qiymət soruş</a></div>
       </div>
     </section>
@@ -142,6 +144,7 @@
     </div>
   </footer>
 
+  <script src="products.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
