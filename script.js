@@ -76,23 +76,59 @@ function renderTeam() {
       ${m.spec ? `<p class="m-spec">${esc(m.spec)}</p>` : ''}
       ${m[l] ? `<p class="m-bio">${esc(m[l])}</p>` : ''}
       ${m.tags ? `<ul class="m-tags">${m.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
-      ${m.poster ? `<button type="button" class="btn btn-ghost btn-small m-more" data-i="${i}">${l === 'en' ? 'More' : 'Ətraflı'}</button>` : ''}
+      ${m.sections ? `<button type="button" class="btn btn-ghost btn-small m-more" data-i="${i}">${l === 'en' ? 'More' : 'Ətraflı'}</button>` : ''}
     </article>`;
   }).join('');
 }
-// Plakat pəncərəsi
-const posterBox = document.getElementById('poster');
+// Üzv haqqında ətraflı pəncərə (mətn)
+const TEAM_SECTIONS = {
+  az: { edu: 'Təhsil', exp: 'Peşəkar təcrübə', cert: 'Təlimlər & sertifikatlar', comp: 'Yarış & mentorluq', focus: 'Texniki fokus', spec: 'Təcrübə & ixtisaslaşma', pub: 'Nəşr', eduDev: 'Təhsil & inkişaf', dev: 'Peşəkar inkişaf', mentor: 'Mentorluq & texniki fəaliyyət', tt: 'TimeTech-də', contact: 'Komanda ilə əlaqə' },
+  en: { edu: 'Education', exp: 'Professional experience', cert: 'Training & certificates', comp: 'Competitions & mentoring', focus: 'Technical focus', spec: 'Experience & specialisation', pub: 'Publication', eduDev: 'Education & development', dev: 'Professional development', mentor: 'Mentoring & technical activity', tt: 'At TimeTech', contact: 'Contact the team' },
+};
+const CHIP_SECTIONS = ['focus', 'spec'];
+const tmodal = document.getElementById('tmodal');
+let tmLast = null, tmIndex = -1;
+function pick(x) { return Array.isArray(x) ? x[lang === 'en' ? 1 : 0] : x; }
+function fillMember(i) {
+  const m = TEAM[i], L = TEAM_SECTIONS[lang];
+  tmodal.querySelector('.tm-photo').innerHTML = m.photo ? `<img src="img/team/${esc(m.photo)}" alt="${esc(m.name)}">` : '';
+  tmodal.querySelector('.cm-group').textContent = m.role || '';
+  tmodal.querySelector('h3').textContent = m.name;
+  tmodal.querySelector('.tm-spec').textContent = m.spec || '';
+  const rows = (m.sections || []).map(sec => {
+    const items = sec.items.map(x => `<li>${esc(pick(x))}</li>`).join('');
+    const cls = CHIP_SECTIONS.includes(sec.k) ? 'cm-chips' : 'cm-list';
+    return `<div class="cm-row"><h4>${L[sec.k] || sec.k}</h4><ul class="${cls}">${items}</ul></div>`;
+  }).join('');
+  tmodal.querySelector('.cm-body').innerHTML =
+    (m[lang] ? `<p class="tm-bio">${esc(m[lang])}</p>` : '') + rows +
+    (m.tt ? `<div class="cm-row cm-result"><h4>${L.tt}</h4><p>${esc(pick(m.tt))}</p></div>` : '') +
+    (m.motto ? `<p class="tm-motto">“${esc(pick(m.motto))}”</p>` : '');
+  const c = tmodal.querySelector('.cm-apply');
+  c.textContent = L.contact;
+}
+function openMember(i, btn) {
+  tmIndex = i; tmLast = btn;
+  fillMember(i);
+  tmodal.hidden = false;
+  document.body.style.overflow = 'hidden';
+  tmodal.querySelector('.cm-box').scrollTop = 0;
+  tmodal.querySelector('.cm-close').focus();
+}
+function closeMember() {
+  if (tmodal.hidden) return;
+  tmodal.hidden = true; tmIndex = -1;
+  document.body.style.overflow = '';
+  if (tmLast) tmLast.focus();
+}
 document.getElementById('team').addEventListener('click', e => {
   const b = e.target.closest('.m-more');
-  if (!b) return;
-  const m = TEAM[+b.dataset.i];
-  posterBox.querySelector('img').src = 'img/team/' + m.poster;
-  posterBox.querySelector('img').alt = m.name;
-  posterBox.hidden = false;
-  posterBox.querySelector('.poster-close').focus();
+  if (b) openMember(+b.dataset.i, b);
 });
-posterBox.addEventListener('click', e => { if (e.target === posterBox || e.target.closest('.poster-close')) posterBox.hidden = true; });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') posterBox.hidden = true; });
+tmodal.addEventListener('click', e => {
+  if (e.target === tmodal || e.target.closest('.cm-close') || e.target.closest('.cm-apply')) closeMember();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMember(); });
 
 // ---------- Təlimlər ----------
 function renderCourses() {
@@ -279,6 +315,7 @@ function setLang(l) {
   });
   renderShop();
   renderTeam();
+  if (typeof tmIndex !== "undefined" && tmIndex >= 0) fillMember(tmIndex);
   renderCourses();
   document.documentElement.lang = lang;
   document.title = META[lang].title;
