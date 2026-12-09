@@ -13,8 +13,8 @@ document.getElementById('year').textContent = new Date().getFullYear();
 // ---------- Mağaza ----------
 const WA = '994503733305';
 const UI = {
-  az: { all: 'Hamısı', more: 'Daha çox göstər', order: 'Sifariş et', msg: 'Salam! Bu məhsulla maraqlanıram: ' },
-  en: { all: 'All', more: 'Show more', order: 'Order', msg: 'Hello! I am interested in this product: ' },
+  az: { all: 'Hamısı', more: 'Daha çox göstər', ask: 'Qiymət üçün yazın', order: 'Sifariş et', msg: 'Salam! Bu məhsulla maraqlanıram: ' },
+  en: { all: 'All', more: 'Show more', ask: 'Ask for price', order: 'Order', msg: 'Hello! I am interested in this product: ' },
 };
 let shopCat = 'all';
 let shopAll = false;
@@ -35,11 +35,11 @@ function renderShop() {
     const c = CATS[p.cat];
     const wa = `https://wa.me/${WA}?text=${encodeURIComponent(UI[l].msg + p.name)}`;
     return `<article class="product">
-      <div class="p-img"><img src="img/products/${p.img}.jpg" alt="${esc(p.name)}" loading="lazy"></div>
+      <div class="p-img">${p.img ? `<img src="img/products/${p.img}.jpg" alt="${esc(p.name)}" loading="lazy">` : `<span class="p-noimg">${c.icon}</span>`}</div>
       <span class="p-cat">${esc(c[l])}</span>
       <h3>${esc(p.name)}</h3>
       <p>${esc(p[l])}</p>
-      ${p.price ? `<div class="p-price"><strong>${p.price.toFixed(2)} ₼</strong></div>` : ''}
+      <div class="p-price">${p.price ? `<strong>${p.price.toFixed(2)} ₼</strong>` : `<em>${UI[l].ask}</em>`}</div>
       <a class="btn btn-small" href="${wa}" target="_blank" rel="noopener">${UI[l].order}</a>
     </article>`;
   }).join('');

@@ -1,11 +1,13 @@
 // Məhsul kataloqu (Robotiks satış siyahısından).
 // Yeni məhsul: siyahıya bir sətir əlavə edin, şəklini img/products/ qovluğuna qoyun.
+// img və price olmaya da bilər: onda ikon və "Qiymət üçün yazın" göstərilir.
 // cat: kateqoriya açarı (CATS-dan), img: şəkil faylı, price: satış qiyməti (AZN),
 // name: ad, az / en: qısa izah.
 
 const CATS = {
   kits:    { icon: '📦', az: 'Arduino və starter kitlər', en: 'Arduino & starter kits' },
   boards:  { icon: '🧠', az: 'Lövhələr',                  en: 'Boards' },
+  iot:     { icon: '📶', az: 'IoT modulları',             en: 'IoT modules' },
   motors:  { icon: '⚙️', az: 'Motorlar və servolar',      en: 'Motors & servos' },
   sensors: { icon: '📡', az: 'Modullar və sensorlar',     en: 'Modules & sensors' },
   robots:  { icon: '🤖', az: 'Robot dəstləri',            en: 'Robot kits' },
@@ -26,10 +28,25 @@ const PRODUCTS = [
   // Lövhələr
   { cat: 'boards', img: 'p08', price: 56.10, name: 'UNO R3 ATmega328P / CH340 Development Board Kit', az: 'UNO R3 lövhəsi və əlavə komponentlərlə dəst.', en: 'UNO R3 board set with extra components.' },
   { cat: 'boards', img: 'p09', price: 7.07, name: 'Robotlinking Nano V3.0 (CH340 / ATmega328P)', az: 'Kompakt, breadboard-a uyğun Nano lövhəsi.', en: 'Compact, breadboard-friendly Nano board.' },
-  { cat: 'boards', img: 'p10', price: 13.36, name: 'ESP32 Development Board (WiFi / BLE, Dual-Core)', az: 'Wi-Fi və Bluetooth ilə iki nüvəli lövhə.', en: 'Dual-core board with Wi-Fi and Bluetooth.' },
-  { cat: 'boards', img: 'p11', price: 21.39, name: 'ESP32-CAM WiFi Camera Module (OV2640)', az: 'Kameralı Wi-Fi modulu — görüntü layihələri üçün.', en: 'Wi-Fi module with camera for vision projects.' },
   { cat: 'boards', img: 'p12', price: 24.58, name: 'Seeed Studio XIAO RP2040', az: 'Çox kiçik ölçülü RP2040 lövhəsi.', en: 'Tiny RP2040 development board.' },
-  { cat: 'boards', img: 'p13', price: 22.44, name: 'Seeed Studio XIAO ESP32C3', az: 'Wi-Fi/BLE ilə çox kiçik ESP32-C3 lövhəsi.', en: 'Tiny ESP32-C3 board with Wi-Fi/BLE.' },
+
+  // IoT modulları
+  { cat: 'iot', img: 'p10', price: 13.36, name: 'ESP32 Development Board (WiFi / BLE, Dual-Core)', az: 'Wi-Fi və Bluetooth ilə iki nüvəli lövhə.', en: 'Dual-core board with Wi-Fi and Bluetooth.' },
+  { cat: 'iot', img: 'p11', price: 21.39, name: 'ESP32-CAM WiFi Camera Module (OV2640)', az: 'Kameralı Wi-Fi modulu — görüntü layihələri üçün.', en: 'Wi-Fi module with camera for vision projects.' },
+  { cat: 'iot', img: 'p13', price: 22.44, name: 'Seeed Studio XIAO ESP32C3', az: 'Wi-Fi/BLE ilə çox kiçik ESP32-C3 lövhəsi.', en: 'Tiny ESP32-C3 board with Wi-Fi/BLE.' },
+  { cat: 'iot', name: 'ESP8266 NodeMCU (CP2102)', az: 'Wi-Fi ilə ucuz və populyar IoT lövhəsi.', en: 'Low-cost, popular Wi-Fi IoT board.' },
+  { cat: 'iot', name: 'ESP-01 / ESP-01S Wi-Fi Module', az: 'Arduino-ya Wi-Fi əlavə edən kiçik modul.', en: 'Tiny module that adds Wi-Fi to Arduino.' },
+  { cat: 'iot', name: 'Wemos D1 Mini', az: 'Kompakt ESP8266 Wi-Fi lövhəsi.', en: 'Compact ESP8266 Wi-Fi board.' },
+  { cat: 'iot', name: 'ESP32-S3 DevKit', az: 'Süni intellekt və kamera layihələri üçün güclü ESP32-S3.', en: 'Powerful ESP32-S3 for AI and camera projects.' },
+  { cat: 'iot', name: 'SIM800L GSM/GPRS Module', az: 'SMS, zəng və mobil internet üçün GSM modulu.', en: 'GSM module for SMS, calls and mobile data.' },
+  { cat: 'iot', name: 'SX1278 LoRa Module (433 MHz)', az: 'Kilometrlərlə uzaq məsafəli simsiz rabitə.', en: 'Long-range wireless link over kilometres.' },
+  { cat: 'iot', name: 'nRF24L01+ 2.4 GHz Module', az: 'Robotlar arasında sürətli radio rabitə.', en: 'Fast radio link between robots.' },
+  { cat: 'iot', name: 'HC-05 Bluetooth Module', az: 'Robotu telefondan idarə etmək üçün Bluetooth.', en: 'Bluetooth to control robots from a phone.' },
+  { cat: 'iot', name: 'NEO-6M GPS Module', az: 'Məkan izləmə layihələri üçün GPS.', en: 'GPS for location-tracking projects.' },
+  { cat: 'iot', name: 'W5500 Ethernet Module', az: 'Kabelli internet bağlantısı modulu.', en: 'Wired Ethernet connection module.' },
+  { cat: 'iot', name: 'Wi-Fi Relay Module (ESP8266)', az: 'Cihazları internetdən yandırıb-söndürmək üçün rele.', en: 'Relay to switch devices over the internet.' },
+  { cat: 'iot', name: 'DHT22 Temperature & Humidity Sensor', az: 'Ağıllı ev üçün temperatur və rütubət sensoru.', en: 'Temperature and humidity sensor for smart homes.' },
+  { cat: 'iot', name: 'BME280 Environmental Sensor', az: 'Temperatur, rütubət və təzyiq sensoru.', en: 'Temperature, humidity and pressure sensor.' },
 
   // Motorlar və servolar
   { cat: 'motors', img: 'p14', price: 2.45, name: 'SG90 9G Micro Servo', az: '9 qramlıq mikro servo motor.', en: '9 g micro servo motor.' },
