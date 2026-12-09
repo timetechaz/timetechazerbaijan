@@ -12,7 +12,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
 
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-// ---------- Komponentlər (mağaza) ----------
+// ---------- Məhsullar ----------
 const WA = '994503733305';
 const UI = {
   az: { all: 'Hamısı', more: 'Daha çox göstər', ask: 'Qiymət üçün yazın', order: 'Sifariş et', msg: 'Salam! Bu məhsulla maraqlanıram: ' },
@@ -87,7 +87,7 @@ const EN = {
   'nav.process': 'Process',
   'nav.team': 'Team',
   'nav.competitions': 'Competitions',
-  'nav.shop': 'Components',
+  'nav.shop': 'Products',
   'nav.contact': 'Contact',
 
   'hero.eyebrow': 'Local engineering. Real technology.',
@@ -153,8 +153,8 @@ const EN = {
   'comp.sat': 'Scientists of Tomorrow', 'comp.satd': 'Project competition for young engineers.',
   'comp.other': 'International competitions', 'comp.otherd': 'Global competitions and international projects.',
 
-  'shop.kicker': 'Components',
-  'shop.title': 'Components for your project',
+  'shop.kicker': 'Products',
+  'shop.title': 'Our products',
   'shop.sub': 'Building your own project? Microcontrollers, sensors, motors, IoT modules and tools.',
   'shop.search': 'Search products...',
   'shop.empty': 'Nothing found. Write to us — we can order it for you.',
@@ -166,7 +166,7 @@ const EN = {
   'contact.city': 'Baku, Azerbaijan',
   'form.name': 'Full name', 'form.email': 'Email', 'form.topic': 'Topic', 'form.msg': 'Message', 'form.send': 'Send',
   'form.t1': 'Robot project', 'form.t2': 'Electronics / PCB', 'form.t3': 'IoT / embedded system',
-  'form.t4': 'Competition preparation', 'form.t5': 'Buy components', 'form.t6': 'Other',
+  'form.t4': 'Competition preparation', 'form.t5': 'Buy products', 'form.t6': 'Other',
 
   'footer.slogan': 'The brand that turns time into technology',
   'footer.rights': 'All rights reserved.',
