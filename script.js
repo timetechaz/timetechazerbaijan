@@ -39,7 +39,7 @@ function renderShop() {
       <span class="p-cat">${esc(c[l])}</span>
       <h3>${esc(p.name)}</h3>
       <p>${esc(p[l])}</p>
-      ${p.price ? `<div class="p-price"><strong>${(p.price * USD_AZN).toFixed(2)} ₼</strong><span>$${p.price.toFixed(2)}</span></div>` : ''}
+      ${p.price ? `<div class="p-price"><strong>${p.price.toFixed(2)} ₼</strong></div>` : ''}
       <a class="btn btn-small" href="${wa}" target="_blank" rel="noopener">${UI[l].order}</a>
     </article>`;
   }).join('');
