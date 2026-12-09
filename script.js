@@ -94,6 +94,16 @@ document.getElementById('team').addEventListener('click', e => {
 posterBox.addEventListener('click', e => { if (e.target === posterBox || e.target.closest('.poster-close')) posterBox.hidden = true; });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') posterBox.hidden = true; });
 
+// ---------- Təlimlər ----------
+function renderCourses() {
+  const l = typeof lang === 'string' ? lang : 'az';
+  const pre = l === 'en' ? 'Hello! I would like to apply for this training: ' : 'Salam! Bu təlimə yazılmaq istəyirəm: ';
+  document.querySelectorAll('.course').forEach(c => {
+    const title = c.querySelector('h4').textContent.trim();
+    c.querySelector('.c-btn').href = `https://wa.me/${WA}?text=${encodeURIComponent(pre + title)}`;
+  });
+}
+
 // ---------- Dil seçimi (AZ / EN) ----------
 // Azərbaycan mətni HTML-in özündədir; ingilis tərcümələri buradadır.
 const EN = {
@@ -183,6 +193,20 @@ const EN = {
   'form.name': 'Full name', 'form.email': 'Email', 'form.topic': 'Topic', 'form.msg': 'Message', 'form.send': 'Send',
   'form.t1': 'Robot project', 'form.t2': 'Electronics / PCB', 'form.t3': 'IoT / embedded system',
   'form.t4': 'Competition preparation', 'form.t5': 'Buy products', 'form.t6': 'Other',
+  'nav.trainings': 'Trainings',
+  'tr.kicker': 'Trainings',
+  'tr.title': 'From knowledge to a working project',
+  'tr.sub': 'Hands-on lessons: real components, real circuits and a working project at the end of every lesson.',
+  'tr.g1badge': 'For school students', 'tr.g1d': 'A first step into engineering — clear explanations and practical tasks.',
+  'tr.g2badge': 'For adults', 'tr.g2d': 'Professional level — skills used at work and in real projects.',
+  'tr.1t': 'Arduino and electronics lessons', 'tr.1d': 'Circuits, sensors, LEDs and motors; first Arduino programs and mini projects.',
+  'tr.2t': '3D design lessons', 'tr.2d': 'Modelling in CAD, dimensions and preparing parts for 3D printing.',
+  'tr.3t': 'IoT lessons', 'tr.3d': 'Wi-Fi connected devices: ESP32, sending sensor data to a phone, smart home projects.',
+  'tr.4t': 'Professional electronics lessons', 'tr.4d': 'Analog and digital circuits, power supplies, measuring instruments, soldering and troubleshooting.',
+  'tr.5t': 'PCB design lessons', 'tr.5d': 'From schematic to board: component placement, routing, Gerber files and preparing for manufacturing.',
+  'tr.6t': 'Robotics lessons', 'tr.6d': 'Mechanics, electronics and software in one system: motor control, sensors, PID and competition robots.',
+  'tr.apply': 'Apply',
+  'form.t7': 'Trainings',
 
   'footer.slogan': 'The brand that turns time into technology',
   'footer.rights': 'All rights reserved.',
@@ -210,6 +234,7 @@ function setLang(l) {
   });
   renderShop();
   renderTeam();
+  renderCourses();
   document.documentElement.lang = lang;
   document.title = META[lang].title;
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
@@ -230,7 +255,7 @@ const io = new IntersectionObserver(entries => {
     io.unobserve(e.target);
   });
 }, { threshold: 0.12 });
-document.querySelectorAll('.section .container, .dir, .value, .svc, .tag, .steps li').forEach(el => {
+document.querySelectorAll('.section .container, .dir, .value, .svc, .tag, .steps li, .course').forEach(el => {
   el.classList.add('reveal');
   io.observe(el);
 });

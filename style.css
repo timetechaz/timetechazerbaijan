@@ -256,3 +256,30 @@ section[id] { scroll-margin-top: 72px; }
 .poster-close { position: absolute; top: -14px; right: -14px; width: 36px; height: 36px; border-radius: 50%; border: 0; background: #fff; color: var(--text); font-size: 1rem; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.3); }
 @media (max-width: 980px) { .team { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .team { grid-template-columns: 1fr; } .poster-close { top: 6px; right: 6px; } }
+
+/* Təlimlər */
+.tr-groups { display: grid; gap: 2rem; }
+.tr-group { display: grid; grid-template-columns: 220px repeat(3, 1fr); gap: 1.2rem; align-items: stretch; }
+.tr-head { padding: 1.2rem 0; }
+.tr-badge { display: inline-block; font-weight: 700; font-size: .95rem; padding: .45rem 1rem; border-radius: 999px; background: var(--green); color: #fff; margin-bottom: .8rem; }
+.adult .tr-badge { background: var(--text); }
+.tr-head p { font-size: .92rem; margin: 0; }
+.course { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--border); border-top: 4px solid var(--green); border-radius: var(--radius); padding: 1.5rem; transition: transform .2s, box-shadow .2s; }
+.adult .course { border-top-color: var(--yellow); }
+.course:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(47,58,69,.1); }
+.c-ic { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 10px; font-size: 1.4rem; background: linear-gradient(135deg, rgba(76,175,42,.12), rgba(245,196,0,.2)); margin-bottom: .8rem; }
+.course h4 { font-size: 1.08rem; margin-bottom: .4rem; }
+.course p { font-size: .93rem; flex: 1; }
+.c-tags { list-style: none; display: flex; flex-wrap: wrap; gap: .3rem; margin-bottom: 1rem; }
+.c-tags li { font-size: .7rem; font-weight: 600; padding: .2rem .55rem; border-radius: 6px; background: var(--bg-alt); border: 1px solid var(--border); }
+.c-btn { align-self: flex-start; }
+@media (max-width: 980px) {
+  .tr-group { grid-template-columns: 1fr 1fr; }
+  .tr-head { grid-column: 1 / -1; padding: 0; }
+}
+@media (max-width: 560px) { .tr-group { grid-template-columns: 1fr; } }
+@media (max-width: 1100px) {
+  .menu-btn { display: block; }
+  .links { display: none; position: absolute; top: 72px; left: 0; right: 0; flex-direction: column; background: #fff; padding: 1.5rem; border-bottom: 1px solid var(--border); }
+  .links.open { display: flex; }
+}
