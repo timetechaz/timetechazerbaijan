@@ -39,6 +39,7 @@ function renderShop() {
       <span class="p-cat">${esc(c[l])}</span>
       <h3>${esc(p.name)}</h3>
       <p>${esc(p[l])}</p>
+      ${p.price ? `<div class="p-price"><strong>${(p.price * USD_AZN).toFixed(2)} ₼</strong><span>$${p.price.toFixed(2)}</span></div>` : ''}
       <a class="btn btn-small" href="${wa}" target="_blank" rel="noopener">${UI[l].order}</a>
     </article>`;
   }).join('');
@@ -98,7 +99,7 @@ const EN = {
   'shop.price': 'Ask for a price',
   'shop.search': 'Search products...',
   'shop.empty': 'Nothing found. Write to us — we can order it for you.',
-  'shop.note': 'Contact us on WhatsApp or by phone for prices and stock.',
+  'shop.note': 'Contact us on WhatsApp or by phone for stock and wholesale prices.',
   'contact.title': 'Contact',
   'contact.text': 'Write to us to order a robot, prepare for a competition or buy components — we will get back to you as soon as possible.',
   'contact.city': 'Baku, Azerbaijan',
